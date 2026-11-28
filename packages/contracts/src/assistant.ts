@@ -31,7 +31,9 @@ export type ChatRequestInput = z.infer<typeof chatRequestSchema>;
 export type SummarizeRequestInput = z.infer<typeof summarizeRequestSchema>;
 
 export type ChatStreamEvent =
-  { type: 'text'; delta: string } | { type: 'tool'; status: 'start' | 'end'; name: string };
+  | { type: 'text'; delta: string }
+  | { type: 'tool'; status: 'start' | 'end'; name: string }
+  | { type: 'error'; code: 'quota' | 'unknown' };
 
 export type SuitabilityReport = {
   match_score: number;

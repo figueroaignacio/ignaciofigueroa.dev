@@ -16,6 +16,12 @@ const STREAM_HEADERS = {
   Connection: 'keep-alive',
 };
 
+function isQuotaError(error: unknown): boolean {
+  if (!error || typeof error !== 'object') return false;
+  const { statusCode, message } = error as { statusCode?: number; message?: string };
+  return statusCode === 429 || /RESOURCE_EXHAUSTED|quota/i.test(message ?? '');
+}
+
 @ApiTags('assistant')
 @Controller()
 export class AssistantController {
@@ -41,7 +47,8 @@ export class AssistantController {
         else if (event.type === 'text') res.write(event.delta);
       }
     } catch (error) {
-      res.write(events ? `${JSON.stringify({ type: 'error' })}\n` : '');
+      const code = isQuotaError(error) ? 'quota' : 'unknown';
+      res.write(events ? `${JSON.stringify({ type: 'error', code })}\n` : '');
       throw error;
     } finally {
       res.end();
