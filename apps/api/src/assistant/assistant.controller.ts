@@ -1,4 +1,14 @@
-import { Body, Controller, Get, HttpCode, HttpStatus, Post, Query, Res } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  HttpException,
+  HttpStatus,
+  Post,
+  Query,
+  Res,
+} from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import type { Response } from 'express';
@@ -69,6 +79,13 @@ export class AssistantController {
   @HttpCode(HttpStatus.OK)
   @Throttle({ default: { limit: 5, ttl: 60_000 } })
   async summarize(@Body() body: SummarizeRequestDto) {
-    return { summary: await this.assistant.summarize(body.body, body.locale) };
+    try {
+      return { summary: await this.assistant.summarize(body.body, body.locale) };
+    } catch (error) {
+      if (isQuotaError(error)) {
+        throw new HttpException({ code: 'quota' }, HttpStatus.TOO_MANY_REQUESTS);
+      }
+      throw error;
+    }
   }
 }
