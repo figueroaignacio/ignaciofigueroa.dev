@@ -9,7 +9,8 @@
     "next": "next",
     "areas": "areas",
     "stack": "stack",
-    "projects": "projects"
+    "projects": "projects",
+    "labelNames": {}
   },
   "projectSummary": {
     "button": "Summarize with AI",

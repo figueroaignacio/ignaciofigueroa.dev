@@ -109,7 +109,7 @@ export function Dock() {
   const autoHidden = useDockAutoHide();
   // Matches the breakpoint that opens up --chat-inset in globals.css.
   const [isDesktop, setIsDesktop] = useState(false);
-  const [isCompact, setIsCompact] = useState(false);
+  const [isCompact, setIsCompact] = useState<boolean | null>(null);
   const assistantButtonRef = useRef<HTMLButtonElement>(null);
   const chatPanelRef = useRef<HTMLDivElement>(null);
   const chatWasOpen = useRef(false);
@@ -321,82 +321,89 @@ export function Dock() {
     <>
       {chatPanel}
       <div className="dock-nav">
-        <DockBar
-          floating={false}
-          hidden={autoHidden && !isChatOpen && desk.mode === 'reading'}
-          label={t('dock.sections')}
-          itemSize={isCompact ? 34 : 40}
-          className={cn(isCompact && 'gap-0.5')}
-        >
-          {items.map((item) =>
-            deskOn ? (
-              <DockBar.Item
-                key={item.key}
-                label={item.label}
-                active={!isChatOpen && (item.sectionId ?? null) === desk.panel}
-                onClick={() => {
-                  setIsChatOpen(false);
-                  if (item.sectionId) deskStore.openPanel(item.sectionId as DeskPanel);
-                  else deskStore.closePanel();
-                }}
-              >
-                {item.icon}
-              </DockBar.Item>
-            ) : (
-              <DockBar.Item
-                key={item.key}
-                label={item.label}
-                active={activeSection === item.href}
-                asChild
-              >
-                <Link href={item.href ?? '/'}>{item.icon}</Link>
-              </DockBar.Item>
-            ),
-          )}
-        </DockBar>
-        <DockBar
-          floating={false}
-          hidden={autoHidden && !isChatOpen && desk.mode === 'reading'}
-          label={t('dock.preferences')}
-          itemSize={isCompact ? 34 : 40}
-          className={cn(isCompact && 'gap-0.5')}
-        >
-          {desk.available && pathname === '/' && (
-            <DockBar.Item
-              label={desk.mode === 'reading' ? t('desk.deskMode') : t('desk.readingMode')}
-              onClick={() => (desk.mode === 'reading' ? deskStore.enter() : deskStore.leave())}
+        {isCompact !== null && (
+          <>
+            <DockBar
+              floating={false}
+              hidden={autoHidden && !isChatOpen && desk.mode === 'reading'}
+              label={t('dock.sections')}
+              itemSize={isCompact ? 34 : 40}
+              className={cn(isCompact && 'gap-0.5')}
             >
-              {desk.mode === 'reading' ? (
-                <BoxIcon strokeWidth={1.5} />
-              ) : (
-                <BookIcon strokeWidth={1.5} />
+              {items.map((item) =>
+                deskOn ? (
+                  <DockBar.Item
+                    key={item.key}
+                    label={item.label}
+                    active={!isChatOpen && (item.sectionId ?? null) === desk.panel}
+                    onClick={() => {
+                      setIsChatOpen(false);
+                      if (item.sectionId) deskStore.openPanel(item.sectionId as DeskPanel);
+                      else deskStore.closePanel();
+                    }}
+                  >
+                    {item.icon}
+                  </DockBar.Item>
+                ) : (
+                  <DockBar.Item
+                    key={item.key}
+                    label={item.label}
+                    active={activeSection === item.href}
+                    asChild
+                  >
+                    <Link href={item.href ?? '/'}>{item.icon}</Link>
+                  </DockBar.Item>
+                ),
               )}
-            </DockBar.Item>
-          )}
-          <DockBar.Item label={themeLabel} onClick={(e) => setTheme(isDark ? 'light' : 'dark', e)}>
-            {isDark ? <SunIcon /> : <MoonIcon />}
-          </DockBar.Item>
-          <DockBar.Item
-            label={t('dock.locale')}
-            disabled={isLocalePending}
-            onClick={() =>
-              startLocaleTransition(() => {
-                router.replace({ pathname }, { locale: nextLocale });
-              })
-            }
-            className="text-[0.8125rem] font-medium"
-          >
-            {nextLocale.toUpperCase()}
-          </DockBar.Item>
-          <DockBar.Item
-            ref={assistantButtonRef}
-            label={assistantLabel}
-            active={isChatOpen}
-            onClick={() => setIsChatOpen((prev) => !prev)}
-          >
-            <MessageCircleIcon />
-          </DockBar.Item>
-        </DockBar>
+            </DockBar>
+            <DockBar
+              floating={false}
+              hidden={autoHidden && !isChatOpen && desk.mode === 'reading'}
+              label={t('dock.preferences')}
+              itemSize={isCompact ? 34 : 40}
+              className={cn(isCompact && 'gap-0.5')}
+            >
+              {desk.available && pathname === '/' && (
+                <DockBar.Item
+                  label={desk.mode === 'reading' ? t('desk.deskMode') : t('desk.readingMode')}
+                  onClick={() => (desk.mode === 'reading' ? deskStore.enter() : deskStore.leave())}
+                >
+                  {desk.mode === 'reading' ? (
+                    <BoxIcon strokeWidth={1.5} />
+                  ) : (
+                    <BookIcon strokeWidth={1.5} />
+                  )}
+                </DockBar.Item>
+              )}
+              <DockBar.Item
+                label={themeLabel}
+                onClick={(e) => setTheme(isDark ? 'light' : 'dark', e)}
+              >
+                {isDark ? <SunIcon /> : <MoonIcon />}
+              </DockBar.Item>
+              <DockBar.Item
+                label={t('dock.locale')}
+                disabled={isLocalePending}
+                onClick={() =>
+                  startLocaleTransition(() => {
+                    router.replace({ pathname }, { locale: nextLocale });
+                  })
+                }
+                className="text-[0.8125rem] font-medium"
+              >
+                {nextLocale.toUpperCase()}
+              </DockBar.Item>
+              <DockBar.Item
+                ref={assistantButtonRef}
+                label={assistantLabel}
+                active={isChatOpen}
+                onClick={() => setIsChatOpen((prev) => !prev)}
+              >
+                <MessageCircleIcon />
+              </DockBar.Item>
+            </DockBar>
+          </>
+        )}
       </div>
     </>
   );

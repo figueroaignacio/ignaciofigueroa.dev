@@ -9,7 +9,13 @@
     "next": "siguiente",
     "areas": "áreas",
     "stack": "stack",
-    "projects": "proyectos"
+    "projects": "proyectos",
+    "labelNames": {
+      "Documentation": "Documentación",
+      "System Design": "Diseño de sistemas",
+      "User Interface": "Interfaz de usuario",
+      "Tool": "Herramienta"
+    }
   },
   "projectSummary": {
     "button": "Resumir con IA",

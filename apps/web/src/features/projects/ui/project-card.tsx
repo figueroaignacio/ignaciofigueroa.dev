@@ -6,7 +6,9 @@ import { Badge } from '@/shared/components/ui/badge';
 import { Frame } from '@/shared/components/ui/frame';
 import { TechChip, TechChipGroup } from '@/shared/components/ui/tech-chip';
 import { useTilt } from '@/shared/hooks/use-tilt';
+import { normalizeSvg } from '@/shared/lib/normalize-svg';
 import { useTranslations } from 'next-intl';
+import { labelName, type LabelNames } from '../lib/label-name';
 
 export function ProjectCard({
   slug,
@@ -18,6 +20,8 @@ export function ProjectCard({
   labels,
 }: Partial<Project>) {
   const t = useTranslations('components.projectItem.actions');
+  const tItem = useTranslations('components.projectItem');
+  const names = tItem.raw('labelNames') as LabelNames;
   const tilt = useTilt<HTMLDivElement>();
 
   const techList = technologies ?? [];
@@ -44,7 +48,7 @@ export function ProjectCard({
                     aria-hidden="true"
                     className="size-1.5 shrink-0 rounded-full bg-current opacity-50"
                   />
-                  {label.label}
+                  {labelName(label.label, names)}
                 </Badge>
               ))}
             </span>
@@ -96,7 +100,7 @@ export function ProjectCard({
                     techIcon?.svg ? (
                       <span
                         className="flex size-full items-center justify-center [&>svg]:size-full"
-                        dangerouslySetInnerHTML={{ __html: techIcon.svg }}
+                        dangerouslySetInnerHTML={{ __html: normalizeSvg(techIcon.svg) }}
                       />
                     ) : undefined
                   }

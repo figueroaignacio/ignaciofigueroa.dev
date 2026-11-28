@@ -1,6 +1,7 @@
 import { BackButton } from '@/shared/components/back-button';
 import type { Project } from '@/shared/lib/content-types';
 import { getTranslations } from 'next-intl/server';
+import { labelName, type LabelNames } from '../lib/label-name';
 import { ProjectSummary } from './project-summary';
 
 const action =
@@ -20,8 +21,13 @@ export async function ProjectHeaderPage({
 }: Partial<Project> & { locale?: string }) {
   const t = await getTranslations('components.projectItem');
 
+  const names = t.raw('labelNames') as LabelNames;
+
   const meta = [
-    { key: t('areas'), value: (labels ?? []).map((item) => item.label).join(' · ') },
+    {
+      key: t('areas'),
+      value: (labels ?? []).map((item) => labelName(item.label, names)).join(' · '),
+    },
     { key: t('stack'), value: (technologies ?? []).map((tech) => tech.name.trim()).join(' · ') },
   ].filter((item) => item.value);
 

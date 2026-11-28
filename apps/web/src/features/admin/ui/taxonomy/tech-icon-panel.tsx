@@ -13,6 +13,7 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { techIconsApi, techStackApi } from '../../api/admin.client';
 import { DeleteDialog } from '../delete-dialog';
+import { normalizeSvg } from '@/shared/lib/normalize-svg';
 
 const NO_ICON = '__none__';
 
@@ -84,7 +85,7 @@ export function TechIconPanel({ icons, technologies }: TechIconPanelProps) {
                   <Table.Cell className="w-10">
                     <span
                       className="flex size-4 items-center justify-center [&>svg]:size-full"
-                      dangerouslySetInnerHTML={{ __html: icon.svg }}
+                      dangerouslySetInnerHTML={{ __html: normalizeSvg(icon.svg) }}
                     />
                   </Table.Cell>
                   <Table.Cell className="text-[13px]">{icon.name}</Table.Cell>
