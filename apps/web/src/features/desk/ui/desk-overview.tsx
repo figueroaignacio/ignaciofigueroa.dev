@@ -1,7 +1,12 @@
 'use client';
 
-import { DockBotIcon } from '@/features/assistant/ui/dock-bot-icon';
-import { BriefcaseIcon, FolderIcon, GitMergeIcon, UserIcon } from '@/shared/components/icons';
+import {
+  BriefcaseIcon,
+  FolderIcon,
+  GitMergeIcon,
+  MessageCircleIcon,
+  UserIcon,
+} from '@/shared/components/icons';
 import { useTranslations } from 'next-intl';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import type { DeskPanel } from '../lib/desk-store';
@@ -15,7 +20,7 @@ const APP_ICONS: Partial<Record<DeskApp, ReactNode>> = {
   about: <UserIcon strokeWidth={1.6} />,
   experience: <BriefcaseIcon strokeWidth={1.6} />,
   contributions: <GitMergeIcon strokeWidth={1.6} />,
-  ask: <DockBotIcon />,
+  ask: <MessageCircleIcon strokeWidth={1.6} />,
 };
 
 interface DeskOverviewProps {

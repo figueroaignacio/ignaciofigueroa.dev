@@ -12,7 +12,7 @@
       "now": "Ahora",
       "links": "Links",
       "resume": "CV",
-      "askLong": "Preguntale a mi asistente"
+      "askLong": "Preguntale al asistente"
     },
     "lead": "Frontend engineer en Buenos Aires. Construyo la parte del producto que la gente toca."
   },
@@ -304,20 +304,6 @@
       "uxui": "UX/UI",
       "sdd": "Spec Driven Development",
       "aiOrchestration": "Orquestación de modelos de IA"
-    }
-  },
-  "assistant": {
-    "projects": {
-      "title": "Proyectos",
-      "description": "Aquí están algunos de los proyectos en los que Ignacio ha trabajado."
-    },
-    "experience": {
-      "title": "Experiencia Laboral",
-      "description": "Aquí están algunas de las experiencias laborales de Ignacio."
-    },
-    "contact": {
-      "title": "Contacto",
-      "description": "Así podés contactar a Ignacio."
     }
   },
   "faq": {

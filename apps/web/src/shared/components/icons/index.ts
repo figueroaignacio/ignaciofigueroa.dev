@@ -3,6 +3,7 @@ import type * as React from 'react';
 export { AlertCircleIcon } from './alert-circle';
 export { AlertTriangleIcon } from './alert-triangle';
 export { ArrowLeftIcon } from './arrow-left';
+export { ArrowRightIcon } from './arrow-right';
 export { BoldIcon } from './bold';
 export { BookIcon } from './book';
 export { BoxIcon } from './box';

@@ -12,7 +12,7 @@
       "now": "Now",
       "links": "Links",
       "resume": "Resume",
-      "askLong": "Ask my assistant"
+      "askLong": "Ask the assistant"
     },
     "lead": "Frontend engineer in Buenos Aires. I build the part of the product people touch."
   },
@@ -303,20 +303,6 @@
       "uxui": "UX/UI",
       "sdd": "Spec-Driven Development",
       "aiOrchestration": "AI Model Orchestration"
-    }
-  },
-  "assistant": {
-    "projects": {
-      "title": "Projects",
-      "description": "Here are some of the projects Ignacio has worked on."
-    },
-    "experience": {
-      "title": "Experience",
-      "description": "Here are some of Ignacio's work experiences."
-    },
-    "contact": {
-      "title": "Contact",
-      "description": "Here's how to reach Ignacio."
     }
   },
   "faq": {

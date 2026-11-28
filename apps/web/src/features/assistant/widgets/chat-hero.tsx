@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'motion/react';
 import { useTranslations } from 'next-intl';
 import { ChatSuggestions } from '../ui/chat-suggestions';
 
@@ -9,30 +8,17 @@ interface ChatHeroProps {
 }
 
 export function ChatHero({ onQuickAction }: ChatHeroProps) {
-  const t = useTranslations('components.chat.page');
+  const t = useTranslations('components.chat.empty');
 
   return (
-    <div className="flex flex-col justify-center items-center min-h-[40vh] max-w-3xl mx-auto w-full text-center">
-      <motion.div
-        className="space-y-3"
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-      >
-        <h1 className="type-page-title text-balance text-foreground">{t('greeting')}</h1>
-        <p className="text-muted-foreground text-sm max-w-sm mx-auto text-balance leading-relaxed">
+    <div className="flex flex-col items-center gap-5 px-3 text-center">
+      <div className="flex flex-col gap-1.5">
+        <h2 className="text-xl font-semibold tracking-tight text-balance">{t('title')}</h2>
+        <p className="text-muted-foreground mx-auto max-w-xs text-sm leading-relaxed text-balance">
           {t('subtitle')}
         </p>
-      </motion.div>
-
-      <motion.div
-        className="mt-6"
-        initial={{ opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
-      >
-        <ChatSuggestions onSuggestionClick={onQuickAction} />
-      </motion.div>
+      </div>
+      <ChatSuggestions onSuggestionClick={onQuickAction} className="max-w-sm justify-center" />
     </div>
   );
 }

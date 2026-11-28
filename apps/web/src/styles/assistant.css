@@ -555,3 +555,29 @@
     translate: 0 0;
   }
 }
+
+.chat-streaming > :last-child:is(p, h1, h2, h3)::after,
+.chat-streaming > :last-child:is(ul, ol) > li:last-child::after {
+  content: '';
+  display: inline-block;
+  inline-size: 2px;
+  block-size: 1em;
+  margin-inline-start: 2px;
+  vertical-align: -0.15em;
+  border-radius: 999px;
+  background: var(--foreground);
+  animation: chat-caret 1s steps(2) infinite;
+}
+
+@keyframes chat-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-streaming > :last-child::after,
+  .chat-streaming > :last-child > li:last-child::after {
+    animation: none;
+  }
+}

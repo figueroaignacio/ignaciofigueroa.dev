@@ -1,10 +1,7 @@
 'use client';
 
-import { BriefcaseIcon } from '@/shared/components/icons';
-import { Badge } from '@/shared/components/ui/badge';
-import { Frame } from '@/shared/components/ui/frame';
-import { IconTile } from '@/shared/components/ui/icon-tile';
-import { motion } from 'motion/react';
+import { cn } from '@/shared/lib/cn';
+import { useTranslations } from 'next-intl';
 
 interface PitchData {
   match_score: number;
@@ -17,43 +14,30 @@ interface ChatPitchCardProps {
   data: PitchData;
 }
 
-function scoreVariant(score: number) {
-  if (score >= 85) return 'success' as const;
-  if (score >= 65) return 'warning' as const;
-  return 'destructive' as const;
-}
+const LOW_MATCH = 65;
 
 export function ChatPitchCard({ data }: ChatPitchCardProps) {
+  const t = useTranslations('components.chat.messages.data');
   const { match_score, role, company, pitch } = data;
+  const low = match_score < LOW_MATCH;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-      className="mt-3 w-full"
-    >
-      <Frame>
-        <Frame.Header className="flex-row items-center justify-between gap-3 py-2">
-          <div className="flex min-w-0 items-center gap-2.5">
-            <IconTile variant="soft" tone="primary" size="xs">
-              <BriefcaseIcon />
-            </IconTile>
-            <div className="flex min-w-0 flex-col gap-0.5">
-              <Frame.Title className="truncate text-xs leading-tight">{role}</Frame.Title>
-              <Frame.Description className="type-chip truncate leading-tight">
-                {company}
-              </Frame.Description>
-            </div>
-          </div>
-          <Badge variant={scoreVariant(match_score)} className="shrink-0 font-mono">
-            {match_score}%
-          </Badge>
-        </Frame.Header>
-        <Frame.Panel className="px-3.5 py-3">
-          <p className="text-sm leading-relaxed text-foreground/80">{pitch}</p>
-        </Frame.Panel>
-      </Frame>
-    </motion.div>
+    <div className="bg-card flex w-full flex-col gap-2.5 rounded-lg p-4 shadow-sm">
+      <span className="text-muted-foreground truncate font-mono text-[0.6875rem]">
+        {[role, company].filter(Boolean).join(' · ')}
+      </span>
+      <div className="flex items-baseline gap-2">
+        <span
+          className={cn(
+            'text-3xl font-semibold tracking-tight tabular-nums',
+            low && 'text-warning-text',
+          )}
+        >
+          {match_score} %
+        </span>
+        <span className="text-muted-foreground text-sm">{t('match')}</span>
+      </div>
+      <p className="text-sm leading-relaxed">{pitch}</p>
+    </div>
   );
 }

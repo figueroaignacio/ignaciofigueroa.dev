@@ -1,44 +1,39 @@
 'use client';
 
-import { Skeleton } from '@/shared/components/ui/skeleton';
-import { Timeline } from '@/shared/components/ui/timeline';
+import { formatDate } from '@/shared/lib/format-date';
 import { useLocale, useTranslations } from 'next-intl';
 import { useChatExperience } from '../../hooks/use-chat-data';
-import { ChatExperienceCard } from '../../ui/chat-experience-card';
+import { ChatDataError } from '../../ui/chat-data-error';
+import { ChatDataList, ChatDataListSkeleton } from '../../ui/chat-data-list';
 
 export function ChatExperienceCards() {
   const locale = useLocale();
-  const { data: experiences, isLoading: loading } = useChatExperience();
-  const t = useTranslations('sections.assistant.experience');
+  const { data: experiences, isLoading, error, reload } = useChatExperience();
+  const t = useTranslations('components.chat.messages.data');
 
-  if (loading) {
+  if (isLoading) return <ChatDataListSkeleton rows={2} />;
+
+  if (error) {
     return (
-      <div className="mt-4 space-y-6">
-        {[1, 2].map((i) => (
-          <Skeleton key={i} className="h-30 rounded-xl" />
-        ))}
-      </div>
+      <ChatDataError name={t('experienceName')} message={t('experienceFailed')} onRetry={reload} />
     );
   }
 
-  if (!experiences || experiences.length === 0) return null;
-
-  const currentStep = experiences.findIndex((experience) => experience.isCurrent) + 1;
+  if (!experiences?.length) {
+    return <p className="text-muted-foreground text-sm">{t('experienceEmpty')}</p>;
+  }
 
   return (
-    <div className="mt-4 space-y-3">
-      <h2 className="type-label text-muted-foreground">{t('title')}</h2>
-      <p className="text-[13px] text-muted-foreground leading-relaxed">{t('description')}</p>
-      <Timeline value={currentStep} className="mt-1">
-        {experiences.map((experience, index) => (
-          <ChatExperienceCard
-            key={experience.id}
-            experience={experience}
-            locale={locale}
-            step={index + 1}
-          />
-        ))}
-      </Timeline>
-    </div>
+    <ChatDataList
+      rows={experiences.map((experience) => {
+        const start = formatDate(experience.startDate, locale);
+        const end = experience.endDate ? formatDate(experience.endDate, locale) : t('present');
+        return {
+          id: experience.id,
+          title: `${experience.title} · ${experience.company}`,
+          detail: `${start} – ${end}`,
+        };
+      })}
+    />
   );
 }

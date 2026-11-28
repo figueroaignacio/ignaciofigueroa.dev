@@ -217,13 +217,12 @@
 }
 
 .chat-rail {
-  background: var(--background);
+  background: var(--island);
 }
 
 @media (min-width: 64rem) {
   .chat-rail {
     border-radius: var(--radius-xl);
-    background: var(--island);
-    box-shadow: var(--elevation-lg);
+    box-shadow: var(--elevation-xs);
   }
 }

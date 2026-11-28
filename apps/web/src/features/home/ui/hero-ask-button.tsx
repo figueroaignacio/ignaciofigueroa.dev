@@ -1,6 +1,6 @@
 'use client';
 
-import { AssistantAvatar } from '@/features/assistant/ui/assistant-avatar';
+import { MessageCircleIcon } from '@/shared/components/icons';
 import { cn } from '@/shared/lib/cn';
 
 interface HeroAskButtonProps {
@@ -15,9 +15,7 @@ export function HeroAskButton({ label, className }: HeroAskButtonProps) {
       onClick={() => window.dispatchEvent(new Event('open-chat'))}
       className={cn('cursor-pointer', className)}
     >
-      <span aria-hidden="true" className="flex shrink-0">
-        <AssistantAvatar size="sm" className="scale-125" />
-      </span>
+      <MessageCircleIcon aria-hidden="true" className="size-4 shrink-0" />
       {label}
     </button>
   );

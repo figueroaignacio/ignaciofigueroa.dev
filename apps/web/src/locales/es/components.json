@@ -28,45 +28,150 @@
   },
   "chat": {
     "header": {
-      "reset": "Reiniciar chat",
-      "resetConfirmTitle": "¿Estás seguro de que querés reiniciar el chat?",
-      "resetConfirmDescription": "Esto eliminará todos tus mensajes en este chat.",
-      "resetConfirmCancel": "Cancelar",
-      "resetConfirmAction": "Reiniciar chat",
+      "title": "Asistente",
+      "subtitle": "Responde con los datos del sitio",
+      "subtitleBlocked": "Sin preguntas por hoy",
+      "newChat": "Nueva conversación",
+      "close": "Cerrar el asistente",
       "panelLabel": "Chat con el asistente"
     },
     "input": {
-      "send": "Enviar mensaje",
-      "sendHint": "para enviar",
-      "newlineHint": "para un salto de línea"
+      "label": "Preguntale al asistente",
+      "placeholder": "Preguntá lo que quieras sobre Ignacio",
+      "placeholderBlocked": "Se terminaron las preguntas de hoy",
+      "send": "Enviar",
+      "stop": "Cortar la respuesta",
+      "sendHint": "enviar",
+      "newlineHint": "salto de línea",
+      "blockedHint": "Vuelve mañana"
+    },
+    "empty": {
+      "title": "¿Qué querés saber de Ignacio?",
+      "subtitle": "Respondo con lo que está en este sitio: proyectos, experiencia y stack. También le puedo mandar un mail."
+    },
+    "reset": {
+      "done": "Se borró la conversación",
+      "undo": "Deshacer"
     },
     "messages": {
-      "error": "Ocurrió un error. Por favor, intentá de nuevo.",
-      "emailSending": "Enviando mensaje...",
-      "emailSuccess": "¡Mensaje enviado con éxito!",
-      "emailError": "Error al enviar el mensaje.",
+      "thread": "Conversación",
+      "scrollToBottom": "Ir al final",
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "copyFailed": "No se pudo copiar",
+      "retry": "Responder de nuevo",
+      "thinking": "Pensando",
+      "steps": "{count, plural, one {Usó # herramienta} other {Usó # herramientas}}",
+      "answering": "Escribiendo la respuesta",
       "trace": {
-        "title": "Proceso",
+        "reading": "Leyó tu consulta",
+        "writing": "Escribió la respuesta",
+        "get_projects": "Buscó proyectos",
+        "get_experience": "Revisó su experiencia",
+        "send_contact_email": "Armó el mail",
+        "analyze_job_description": "Analizó la búsqueda"
+      },
+      "traceNow": {
         "reading": "Leyendo tu consulta",
-        "writing": "Redactando la respuesta",
+        "writing": "Escribiendo la respuesta",
         "get_projects": "Buscando proyectos",
-        "get_experience": "Revisando experiencia",
-        "send_contact_email": "Preparando el mensaje",
+        "get_experience": "Revisando su experiencia",
+        "send_contact_email": "Armando el mail",
         "analyze_job_description": "Analizando la búsqueda"
+      },
+      "error": {
+        "title": "No se pudo generar la respuesta.",
+        "body": "La pregunta sigue acá, no hace falta escribirla de nuevo.",
+        "retry": "Reintentar"
+      },
+      "rate": {
+        "title": "Demasiadas preguntas seguidas.",
+        "body": "La pregunta sigue acá; se puede reintentar en un momento.",
+        "retry": "Reintentar",
+        "retryIn": "Reintentar en {seconds} s"
+      },
+      "quota": {
+        "title": "Se terminaron las preguntas de hoy.",
+        "body": "El asistente usa una cuota diaria gratuita y mañana vuelve. Mientras tanto, Ignacio lee su correo.",
+        "email": "Escribirle a Ignacio",
+        "cv": "Ver el CV"
+      },
+      "email": {
+        "name": "Mail a Ignacio",
+        "label": "Mail",
+        "replyTo": "Responder a",
+        "status": {
+          "pending": "Espera tu OK",
+          "sending": "Enviando",
+          "sent": "Enviado",
+          "failed": "No se envió",
+          "denied": "No se envió"
+        },
+        "confirmTitle": "¿Lo mando?",
+        "confirmBody": "Le llega a Ignacio con tu correo para que te responda.",
+        "approve": "Mandar mail",
+        "deny": "No mandar",
+        "approved": "Mandado",
+        "denied": "No se mandó",
+        "failed": "El servicio de mail no respondió. No se mandó nada.",
+        "retry": "Reintentar",
+        "subject": "Contacto desde el portfolio",
+        "output": "Salida",
+        "openMail": "Abrir en mi mail",
+        "describe": {
+          "pending": "Espera tu OK",
+          "sending": "Enviando…",
+          "sent": "Enviado · te responde a {email}",
+          "failed": "No se envió",
+          "denied": "No se mandó · decime qué cambiar"
+        },
+        "lead": {
+          "sending": "Lo estoy mandando.",
+          "sent": "Listo, le llegó a Ignacio.",
+          "failed": "No pude mandarlo. El borrador sigue acá.",
+          "denied": "No lo mandé."
+        }
+      },
+      "stepStatus": {
+        "complete": "Hecho",
+        "active": "En curso",
+        "pending": "Pendiente"
+      },
+      "stopped": "Cortaste la respuesta acá.",
+      "retryFull": "Responder completa",
+      "code": {
+        "copy": "Copiar el código",
+        "copied": "Copiado",
+        "copyFailed": "No se pudo copiar",
+        "collapse": "Mostrar menos",
+        "expand": "{count, plural, one {Mostrar # línea más} other {Mostrar # líneas más}}"
+      },
+      "data": {
+        "projectsName": "Proyectos",
+        "experienceName": "Experiencia",
+        "loadFailed": "No se pudieron cargar",
+        "output": "Salida",
+        "projectsFailed": "No se pudieron leer los proyectos. El resto de la respuesta sigue acá.",
+        "experienceFailed": "No se pudo leer la experiencia. El resto de la respuesta sigue acá.",
+        "retry": "Reintentar",
+        "openProjects": "Abrir proyectos",
+        "projectsEmpty": "Todavía no hay proyectos publicados.",
+        "experienceEmpty": "Todavía no hay experiencia cargada.",
+        "seeAllProjects": "{count, plural, one {Ver el proyecto} other {Ver los # proyectos}}",
+        "present": "hoy",
+        "links": "{count, plural, one {# enlace} other {# enlaces}}",
+        "cv": "CV",
+        "match": "de coincidencia"
       }
     },
     "suggestions": {
       "who": "¿Quién es Ignacio?",
       "projects": "¿Qué proyectos tiene?",
       "technologies": "¿Qué tecnologías usa?",
+      "work": "¿Dónde trabaja?",
       "education": "Contame sobre su educación",
       "recruiterMode": "Modo reclutador",
-      "contact": "Enviar mensaje"
-    },
-    "page": {
-      "greeting": "¡Hola! ¿Cómo estás?",
-      "subtitle": "Preguntame lo que quieras sobre Ignacio.",
-      "inputPlaceholder": "¿En qué puedo ayudarte?"
+      "contact": "Escribirle a Ignacio"
     }
   },
   "contactForm": {

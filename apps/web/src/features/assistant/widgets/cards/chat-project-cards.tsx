@@ -1,33 +1,46 @@
 'use client';
 
-import { Skeleton } from '@/shared/components/ui/skeleton';
 import { useTranslations } from 'next-intl';
 import { useChatProjects } from '../../hooks/use-chat-data';
-import { ChatProjectCard } from '../../ui/chat-project-card';
+import { ChatDataError } from '../../ui/chat-data-error';
+import { ChatDataList, ChatDataListSkeleton } from '../../ui/chat-data-list';
+
+const VISIBLE = 3;
 
 export function ChatProjectCards() {
-  const { data: projects, isLoading: loading } = useChatProjects();
-  const t = useTranslations('sections.assistant.projects');
+  const { data: projects, isLoading, error, reload } = useChatProjects();
+  const t = useTranslations('components.chat.messages.data');
 
-  if (loading) {
+  if (isLoading) return <ChatDataListSkeleton />;
+
+  if (error) {
     return (
-      <div className="mt-4 flex flex-col gap-3">
-        {[1, 2].map((i) => (
-          <Skeleton key={i} className="h-19 rounded-xl" />
-        ))}
-      </div>
+      <ChatDataError
+        name={t('projectsName')}
+        message={t('projectsFailed')}
+        onRetry={reload}
+        fallback={{ label: t('openProjects'), href: '/projects' }}
+      />
     );
   }
 
-  if (!projects || projects.length === 0) return null;
+  if (!projects?.length) {
+    return <p className="text-muted-foreground text-sm">{t('projectsEmpty')}</p>;
+  }
 
   return (
-    <div className="mt-4 flex flex-col gap-3">
-      <h2 className="type-label text-muted-foreground">{t('title')}</h2>
-      <p className="text-[13px] leading-relaxed text-muted-foreground">{t('description')}</p>
-      {projects.map((project) => (
-        <ChatProjectCard key={project.id} {...project} />
-      ))}
-    </div>
+    <ChatDataList
+      rows={projects.slice(0, VISIBLE).map((project) => ({
+        id: project.id,
+        title: project.title,
+        detail: project.description,
+        href: `/projects/${project.slug}`,
+      }))}
+      more={
+        projects.length > VISIBLE
+          ? { label: t('seeAllProjects', { count: projects.length }), href: '/projects' }
+          : undefined
+      }
+    />
   );
 }

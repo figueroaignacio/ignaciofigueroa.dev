@@ -3,7 +3,9 @@ export type ToolName =
   'get_projects' | 'get_experience' | 'send_contact_email' | 'analyze_job_description';
 
 export type StreamEvent =
-  { type: 'text'; delta: string } | { type: 'tool'; status: 'start' | 'end'; name: ToolName };
+  | { type: 'text'; delta: string }
+  | { type: 'tool'; status: 'start' | 'end'; name: ToolName }
+  | { type: 'error'; code?: 'quota' | 'unknown' };
 
 export function createEventParser() {
   let buffer = '';

@@ -8,11 +8,11 @@ import {
   FolderIcon,
   HigoIcon,
   MailIcon,
+  MessageCircleIcon,
   MoonIcon,
   SunIcon,
   UserIcon,
 } from '@/shared/components/icons';
-import { DockBotIcon } from '@/features/assistant/ui/dock-bot-icon';
 import { deskStore, useDesk, type DeskPanel } from '@/features/desk/lib/desk-store';
 import { Link, usePathname, useRouter } from '@/i18n/navigation';
 import { locales } from '@/i18n/routing';
@@ -390,7 +390,7 @@ export function Dock() {
             active={isChatOpen}
             onClick={() => setIsChatOpen((prev) => !prev)}
           >
-            <DockBotIcon />
+            <MessageCircleIcon />
           </DockBar.Item>
         </DockBar>
       </div>
