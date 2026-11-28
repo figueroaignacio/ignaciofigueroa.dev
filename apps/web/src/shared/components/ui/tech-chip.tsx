@@ -7,8 +7,8 @@ import { cn } from '@/shared/lib/cn';
 export type TechChipTone = 'lead' | 'muted';
 
 const toneStyles: Record<TechChipTone, string> = {
-  lead: 'bg-secondary text-foreground font-medium',
-  muted: 'bg-secondary/55 text-muted-foreground',
+  lead: 'bg-secondary text-foreground font-medium shadow-xs',
+  muted: 'bg-secondary/55 text-muted-foreground shadow-xs',
 };
 
 /* Lead icons keep their brand colors; the tail is desaturated so a long list

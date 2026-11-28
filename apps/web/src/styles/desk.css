@@ -287,6 +287,7 @@ html[data-desk-panel] .desk-host > section {
   flex: none;
   border-radius: 1.125rem;
   background: var(--desk-island);
+  box-shadow: var(--elevation-xs);
 }
 
 html[data-desk-panel] .desk-host > section > .frame-column {
@@ -458,6 +459,7 @@ html[data-desk-panel] .desk-host > section > .frame-column {
   margin-block-end: 0.3125rem;
   border-radius: 999px;
   background: var(--desk-card);
+  box-shadow: var(--elevation-xs);
   cursor: pointer;
   transition: background-color 200ms ease;
 }
@@ -521,6 +523,7 @@ html[data-desk-panel] .desk-host > section > .frame-column {
   padding-inline: 1.125rem;
   border-radius: 999px;
   background: var(--desk-island);
+  box-shadow: var(--elevation-xs);
   color: var(--foreground);
   font-family: var(--font-mono);
   font-size: 0.78125rem;
@@ -621,12 +624,13 @@ html[data-desk='on']:is(
 .desk-island {
   border-radius: 1.125rem;
   background: var(--desk-island);
+  box-shadow: var(--elevation-xs);
 }
 
 .desk-card {
   border-radius: 0.75rem;
   background: var(--desk-card);
-  box-shadow: 0 1px 2px oklch(0% 0 0 / 0.45);
+  box-shadow: var(--elevation-sm);
 }
 
 .desk-row {
@@ -1019,6 +1023,7 @@ html[data-desk='on']:is(
   padding-inline: 1.125rem;
   border-radius: 999px;
   background: var(--desk-card);
+  box-shadow: var(--elevation-sm);
   font-size: 0.9375rem;
   font-weight: 600;
   transition: background-color 200ms ease;
@@ -1030,6 +1035,7 @@ html[data-desk='on']:is(
 
 .desk-folder-primary {
   background: var(--brand);
+  box-shadow: var(--relief-fill);
   color: var(--brand-foreground);
 }
 
@@ -1044,7 +1050,8 @@ html[data-desk='on']:is(
   gap: 0.25rem;
   padding: 0.25rem;
   border-radius: 999px;
-  background: var(--desk-page);
+  background: var(--well);
+  box-shadow: var(--relief-well);
 }
 
 .desk-folder-languages button {
@@ -1058,6 +1065,7 @@ html[data-desk='on']:is(
 
 .desk-folder-languages button[aria-checked='true'] {
   background: var(--desk-raised);
+  box-shadow: var(--elevation-sm);
   color: var(--foreground);
 }
 

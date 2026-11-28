@@ -67,8 +67,8 @@ export function ChatInput({
     <motion.div className="relative mx-auto w-full max-w-3xl p-4">
       <form
         onSubmit={handleSubmit}
-        className={`relative flex items-end gap-2 rounded-xl border bg-card transition-all duration-300 ease-out ${
-          isFocused ? 'border-ring/50' : 'border-border hover:border-foreground/20'
+        className={`relative flex items-end gap-2 rounded-xl bg-well inset-shadow-sm transition-all duration-300 ease-out ${
+          isFocused ? 'ring-2 ring-ring' : 'hover:bg-well/60'
         } ${isHero ? 'min-h-14' : 'min-h-12'} ${isLoading ? 'opacity-70' : ''}`}
       >
         <textarea

@@ -50,11 +50,11 @@ export function ChatMarkdownContent({ content }: MarkdownContentProps) {
           return !inline ? (
             /* One box, one rule, theme tokens throughout — the old inner panel
                hardcoded a near-black fill that stayed dark in light mode. */
-            <div className="my-3 overflow-hidden rounded-sm border border-border bg-card">
+            <div className="my-3 overflow-hidden rounded-sm bg-code inset-shadow-sm">
               <div className="border-b border-border px-3 py-1.5">
                 <span className="type-chip text-muted-foreground">{match?.[1] || 'code'}</span>
               </div>
-              <div className="overflow-x-auto bg-surface-muted p-3.5">
+              <div className="overflow-x-auto p-3.5">
                 <code
                   className={`block font-mono text-xs leading-relaxed text-foreground/90 ${className ?? ''}`}
                   {...props}
@@ -65,7 +65,7 @@ export function ChatMarkdownContent({ content }: MarkdownContentProps) {
             </div>
           ) : (
             <code
-              className="bg-secondary/60 text-foreground/90 px-1.5 py-0.5 rounded-md text-xs font-mono border border-border/40"
+              className="bg-secondary/60 text-foreground/90 px-1.5 py-0.5 rounded-md text-xs font-mono"
               {...props}
             >
               {children}

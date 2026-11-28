@@ -8,14 +8,14 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import React from 'react';
 import { cn } from '@/shared/lib/cn';
 
-const calloutVariants = cva('flex w-full items-start gap-3 rounded-md border p-3.5 text-sm', {
+const calloutVariants = cva('flex w-full items-start gap-3 rounded-md p-3.5 text-sm', {
   variants: {
     variant: {
-      default: 'bg-surface-muted text-card-foreground border-border',
-      info: 'bg-info-surface text-info-text border-info-border',
-      warning: 'bg-warning-surface text-warning-text border-warning-border',
-      danger: 'bg-destructive-surface text-destructive-text border-destructive-border',
-      success: 'bg-success-surface text-success-text border-success-border',
+      default: 'bg-surface-muted text-card-foreground shadow-xs',
+      info: 'bg-info-surface text-info-text',
+      warning: 'bg-warning-surface text-warning-text',
+      danger: 'bg-destructive-surface text-destructive-text',
+      success: 'bg-success-surface text-success-text',
     },
   },
   defaultVariants: {

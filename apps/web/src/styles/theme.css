@@ -14,6 +14,7 @@
   --color-muted-strong: var(--muted-strong);
   --color-rule: var(--rule);
   --color-surface-muted: var(--surface-muted);
+  --color-well: var(--well);
   --color-page: var(--page);
   --color-island: var(--island);
   --color-brand-soft: var(--brand-soft);
@@ -50,9 +51,12 @@
   --color-border-interactive: var(--border-interactive);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --shadow-xs: var(--elevation-xs);
   --shadow-sm: var(--elevation-sm);
   --shadow-md: var(--elevation-md);
   --shadow-lg: var(--elevation-lg);
+  --inset-shadow-xs: var(--relief-fill);
+  --inset-shadow-sm: var(--relief-well);
   --radius-sm: calc(var(--radius) * 0.66);
   --radius-md: var(--radius);
   --radius-lg: calc(var(--radius) * 1.33);

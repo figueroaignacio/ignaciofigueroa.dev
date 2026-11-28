@@ -42,7 +42,7 @@ export function ChatMessage({ message }: ChatMessageProps) {
       <motion.div initial={ENTER_INITIAL} animate={ENTER_ANIMATE} transition={ENTER_TRANSITION}>
         <MessageRow align="end">
           <MessageRow.Content className="max-w-[88%]">
-            <Bubble variant="secondary" align="end" className="rounded-sm border border-border">
+            <Bubble variant="secondary" align="end" className="rounded-sm">
               <Bubble.Content className="text-[13px] text-foreground/90">
                 {cleanContent}
               </Bubble.Content>

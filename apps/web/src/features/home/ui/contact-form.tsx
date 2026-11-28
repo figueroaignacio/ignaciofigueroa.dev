@@ -11,7 +11,7 @@ import { useActionState, useEffect, useId, useRef, useState } from 'react';
 import { sendEmail } from '../actions/send-email';
 
 const field =
-  'rounded-none border-0 border-b border-foreground/15 bg-transparent px-0 shadow-none transition-colors focus-visible:border-foreground/60 focus-visible:ring-0 dark:bg-transparent';
+  'rounded-none border-0 border-b border-foreground/15 bg-transparent px-0 shadow-none inset-shadow-none transition-colors focus-visible:border-foreground/60 focus-visible:ring-0 dark:bg-transparent';
 
 type ContactFormState = {
   error: string | null;

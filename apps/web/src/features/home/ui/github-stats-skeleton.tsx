@@ -30,7 +30,7 @@ export function GithubStatsSkeleton() {
           </Frame.Panel>
         </Frame>
 
-        <div className="space-y-4 rounded-xl border border-border/50 bg-secondary/10 p-5">
+        <div className="space-y-4 rounded-xl bg-card p-5 shadow-sm">
           <div className="flex items-center justify-between">
             <Skeleton className="h-3.5 w-40" />
             <Skeleton className="h-3 w-36" />

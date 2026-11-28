@@ -72,7 +72,7 @@ export function ChatEmailStatus({
           <Callout.Content>
             <span className="type-chip block leading-none">STATUS: 200 DELIVERED</span>
             {emailSuccessData && (
-              <div className="mt-3 flex flex-col gap-2 rounded-lg border border-border bg-background p-3 text-[11px] leading-relaxed text-foreground">
+              <div className="mt-3 flex flex-col gap-2 rounded-lg bg-card p-3 shadow-sm text-[11px] leading-relaxed text-foreground">
                 <div className="grid grid-cols-4 gap-1">
                   <span className="font-mono font-semibold text-muted-foreground">FROM</span>
                   <span className="col-span-3 truncate font-medium">{emailSuccessData.name}</span>

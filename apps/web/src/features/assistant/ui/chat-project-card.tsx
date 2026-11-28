@@ -13,7 +13,7 @@ export function ChatProjectCard({ slug, title, demo, repository, technologies }:
   const techList = technologies ?? [];
 
   return (
-    <Frame className="text-sm transition-colors hover:border-foreground/20">
+    <Frame className="text-sm transition-colors hover:bg-muted">
       <Frame.Header className="flex-row items-start justify-between gap-4 py-2">
         <Frame.Title className="leading-snug">{title}</Frame.Title>
         <div className="flex shrink-0 items-center gap-2.5 pt-0.5">

@@ -282,7 +282,7 @@ const DialogContent = ({
             transition={DIALOG_TRANSITION}
             style={zIndex !== undefined ? { ...DIALOG_STYLE, zIndex } : DIALOG_STYLE}
             className={cn(
-              'bg-background fixed top-[50%] left-[50%] z-500 grid w-full max-w-xl translate-x-[-50%] translate-y-[-50%] gap-4 rounded-xl border border-border p-6',
+              'bg-popover text-popover-foreground fixed top-[50%] left-[50%] z-500 grid w-full max-w-xl translate-x-[-50%] translate-y-[-50%] gap-4 rounded-xl p-6 shadow-lg',
               className,
             )}
           >

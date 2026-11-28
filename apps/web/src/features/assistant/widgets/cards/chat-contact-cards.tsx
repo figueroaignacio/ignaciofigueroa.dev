@@ -56,7 +56,7 @@ export function ChatContactCards() {
               rel="noopener noreferrer"
               className="group block text-muted-foreground transition-colors duration-200 hover:text-foreground"
             >
-              <Card className="flex-row items-center gap-3 rounded-xl px-3.5 py-3 group-hover:border-foreground/20">
+              <Card className="flex-row items-center gap-3 rounded-xl px-3.5 py-3 transition-colors group-hover:bg-muted">
                 <IconTile variant="outline" tone="muted" size="xs" className="bg-secondary/40">
                   <Icon />
                 </IconTile>

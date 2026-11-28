@@ -22,12 +22,7 @@ export function ProjectVideo({
   if (!videoUrl) return null;
 
   return (
-    <div
-      className={cn(
-        'my-6 md:my-8 overflow-hidden rounded-xl bg-muted/20 border border-border/40 shadow-sm ring-1 ring-border/10',
-        className,
-      )}
-    >
+    <div className={cn('my-6 md:my-8 overflow-hidden rounded-xl bg-muted/20 shadow-sm', className)}>
       <video
         src={videoUrl}
         poster={poster}

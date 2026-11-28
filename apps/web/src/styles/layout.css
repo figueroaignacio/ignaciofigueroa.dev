@@ -46,6 +46,7 @@
     padding-inline: var(--frame-pad);
     border-radius: var(--radius-xl);
     background: var(--island);
+    box-shadow: var(--elevation-xs);
   }
 
   .section-island {
@@ -53,6 +54,7 @@
     padding-inline: var(--frame-pad);
     border-radius: var(--radius-xl);
     background: var(--island);
+    box-shadow: var(--elevation-xs);
   }
 
   html:not([data-desk]) .section-island {
@@ -69,6 +71,7 @@
     --accent: color-mix(in oklch, var(--primary-foreground) 10%, var(--primary));
     --border: color-mix(in oklch, var(--primary-foreground) 24%, var(--primary));
     --rule: color-mix(in oklch, var(--primary-foreground) 24%, var(--primary));
+    --well: color-mix(in oklch, var(--primary-foreground) 8%, var(--primary));
     --brand: var(--primary-foreground);
     --brand-text: var(--primary-foreground);
     --brand-foreground: var(--primary);
@@ -146,6 +149,7 @@
     padding: 4rem var(--frame-pad) calc(var(--dock-space) + env(safe-area-inset-bottom));
     border-radius: var(--radius-xl);
     background: var(--stage);
+    box-shadow: var(--elevation-xs);
   }
 
   @media (min-width: 64rem) {
@@ -180,13 +184,13 @@
     transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
     transition:
       transform 260ms ease-out,
-      border-color 200ms ease-out;
+      background-color 200ms ease-out;
     background-repeat: no-repeat;
     will-change: transform;
   }
 
   .tilt-card:hover {
-    border-color: color-mix(in oklch, var(--brand) 45%, var(--border));
+    background-color: var(--muted);
   }
 }
 

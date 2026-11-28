@@ -20,7 +20,7 @@ export function CTACurriculum() {
           href={t('url')}
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex h-12 w-fit shrink-0 items-center gap-2 rounded-full bg-inverse-foreground px-6 text-[15px] font-medium text-inverse transition-colors hover:bg-brand hover:text-brand-foreground"
+          className="group inline-flex h-12 w-fit shrink-0 items-center gap-2 rounded-full bg-inverse-foreground px-6 inset-shadow-xs text-[15px] font-medium text-inverse transition-colors hover:bg-brand hover:text-brand-foreground"
         >
           {t('cta.text')}
           <span

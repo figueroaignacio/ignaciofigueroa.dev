@@ -62,7 +62,7 @@ export async function HomeHero() {
           >
             <HeroAskButton
               label={t('labels.askLong')}
-              className="hero-ask inline-flex h-12 items-center gap-3 rounded-full bg-foreground ps-3 pe-5 text-[15px] font-medium text-background transition-[translate,background-color] hover:bg-brand hover:text-brand-foreground active:translate-y-px"
+              className="hero-ask inline-flex h-12 items-center gap-3 rounded-full bg-foreground ps-3 pe-5 inset-shadow-xs text-[15px] font-medium text-background transition-[translate,background-color] hover:bg-brand hover:text-brand-foreground active:translate-y-px"
             />
             <nav aria-label={t('labels.links')} className="flex flex-wrap items-center gap-x-6">
               {links.map(({ label, href, Icon }) => (

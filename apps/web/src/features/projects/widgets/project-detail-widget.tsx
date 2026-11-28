@@ -42,7 +42,7 @@ export async function ProjectDetailWidget({
           <ProjectVideo
             videoUrl={project.videoUrl}
             poster={videoPoster(project.videoUrl)}
-            className="my-0 rounded-[14px] border-border bg-(--stage) shadow-none ring-0"
+            className="my-0 rounded-[14px] bg-(--stage) shadow-xs"
           />
         </div>
       )}

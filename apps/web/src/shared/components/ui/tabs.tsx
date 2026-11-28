@@ -10,8 +10,8 @@ const TABS_INDICATOR_TRANSITION = { type: 'spring', bounce: 0.2, duration: 0.6 }
 const tabsListVariants = cva('inline-flex rounded-xl p-1 text-muted-foreground w-full sm:w-auto', {
   variants: {
     variant: {
-      default: 'overflow-hidden bg-secondary/45 border border-border/60 backdrop-blur-sm',
-      outline: 'overflow-hidden border border-border/60 bg-transparent',
+      default: 'overflow-hidden bg-well inset-shadow-sm',
+      outline: 'overflow-hidden bg-card shadow-sm',
       underline:
         'overflow-x-auto scrollbar-none bg-transparent border-b border-border rounded-none p-0 justify-start w-full',
       ghost: 'overflow-hidden bg-transparent p-0 gap-2',
@@ -250,8 +250,8 @@ const TabsTrigger = ({
           className={cn(
             'absolute inset-0 z-10',
             finalVariant === 'underline'
-              ? 'bg-secondary-foreground top-auto bottom-0 h-[2px] shadow-[0_0_10px_rgba(var(--primary),0.5)]'
-              : 'bg-card border-border/60 rounded-[10px] border shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-[0_2px_8px_rgba(0,0,0,0.3)]',
+              ? 'bg-foreground top-auto bottom-0 h-[1.5px]'
+              : 'bg-background dark:bg-input rounded-[10px] shadow-sm',
           )}
           transition={TABS_INDICATOR_TRANSITION}
         />

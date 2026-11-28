@@ -50,15 +50,15 @@ const REDUCED_MOTION_PROPS = {
 } as const;
 
 const toastVariants = cva(
-  'pointer-events-auto relative flex w-full items-center gap-3 overflow-hidden rounded-md border p-3.5 bg-background',
+  'pointer-events-auto relative flex w-full items-center gap-3 overflow-hidden rounded-md p-3.5 bg-popover shadow-md',
   {
     variants: {
       variant: {
-        default: 'text-foreground border-border',
-        success: 'text-success-text border-success-border',
-        error: 'text-destructive-text border-destructive-border',
-        info: 'text-info-text border-info-border',
-        warning: 'text-warning-text border-warning-border',
+        default: 'text-foreground',
+        success: 'text-success-text',
+        error: 'text-destructive-text',
+        info: 'text-info-text',
+        warning: 'text-warning-text',
       },
     },
     defaultVariants: {
@@ -172,7 +172,7 @@ function ToastItem({ toast: t, onDismiss, position }: ToastItemProps) {
                   t.action?.onClick();
                   onDismiss(t.id);
                 }}
-                className="hover:bg-muted focus-visible:ring-ring mt-2 shrink-0 rounded-md border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                className="bg-secondary hover:bg-muted focus-visible:ring-ring mt-2 shrink-0 rounded-md px-3 shadow-xs py-1.5 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
               >
                 {t.action.label}
               </button>

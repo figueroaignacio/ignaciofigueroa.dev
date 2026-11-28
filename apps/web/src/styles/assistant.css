@@ -248,8 +248,8 @@
     inset-block-end: 0.75rem;
     margin-inline-end: 0.5rem;
     border-radius: 0.5rem;
-    border: 1px solid var(--border);
-    background: var(--card);
+    background: var(--popover);
+    box-shadow: var(--elevation-md);
     padding: 0.3rem 0.6rem;
     font-family: var(--font-mono);
     font-size: 11px;

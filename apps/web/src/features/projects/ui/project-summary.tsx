@@ -97,7 +97,7 @@ export function ProjectSummary({ body, locale }: ProjectSummaryProps) {
       size="sm"
       loading={status === 'loading'}
       onClick={handleSummarize}
-      className="border-dashed text-muted-foreground hover:text-foreground"
+      className="text-muted-foreground hover:text-foreground"
       leftIcon={<WandIcon className="size-3.5" strokeWidth={1.5} />}
     >
       {status === 'loading' ? t('loading') : t('button')}

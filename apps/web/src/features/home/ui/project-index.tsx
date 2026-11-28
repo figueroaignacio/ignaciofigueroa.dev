@@ -139,7 +139,7 @@ export function ProjectIndex({ data }: { data: CategoryProjects[] }) {
           <Tabs.Trigger
             key={category}
             value={category.toLowerCase()}
-            className="min-h-11 cursor-pointer rounded-full border-0 bg-transparent px-4 py-2 text-[15px] font-medium text-muted-foreground transition-colors hover:text-foreground data-[state=active]:bg-secondary data-[state=active]:text-foreground [&>div]:hidden"
+            className="min-h-11 cursor-pointer rounded-full border-0 bg-transparent px-4 py-2 text-[15px] font-medium text-muted-foreground transition-colors hover:text-foreground data-[state=active]:bg-secondary data-[state=active]:shadow-xs data-[state=active]:text-foreground [&>div]:hidden"
           >
             {category}
           </Tabs.Trigger>

@@ -40,7 +40,7 @@ export async function AskAiLinks({ className }: { className?: string }) {
           href={`${base}${encoded}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex h-12 items-center gap-2.5 rounded-full bg-secondary px-5 text-[15px] font-medium transition-colors hover:bg-foreground hover:text-background active:translate-y-px"
+          className="group inline-flex h-12 items-center gap-2.5 rounded-full bg-secondary px-5 shadow-xs text-[15px] font-medium transition-colors hover:bg-foreground hover:text-background active:translate-y-px"
         >
           <Icon
             className={cn(

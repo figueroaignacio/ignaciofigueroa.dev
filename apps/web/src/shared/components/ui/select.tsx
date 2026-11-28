@@ -74,10 +74,10 @@ interface SelectSeparatorProps {
 
 const selectTriggerVariants = cva(
   [
-    'border-input bg-transparent text-foreground flex w-full items-center justify-between gap-2 rounded-md border text-left transition-[color,box-shadow] outline-none',
-    'dark:bg-input/30 hover:border-border-interactive',
-    'focus-visible:border-foreground/40 focus-visible:ring-foreground/10 focus-visible:ring-[1px]',
-    'aria-invalid:border-destructive aria-invalid:ring-destructive/15 dark:aria-invalid:ring-destructive/30',
+    'bg-well inset-shadow-sm text-foreground flex w-full items-center justify-between gap-2 rounded-md text-left transition-[color,box-shadow] outline-none',
+    'hover:bg-well/60',
+    'focus-visible:ring-ring focus-visible:ring-2',
+    'aria-invalid:ring-2 aria-invalid:ring-destructive',
     'disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-40',
     'data-[placeholder=true]:text-muted-foreground',
   ],
@@ -480,7 +480,7 @@ const SelectContent = ({
       }
       style={{ ...verticalStyle, ...CONTENT_STYLE }}
       className={cn(
-        'bg-popover text-popover-foreground border-border absolute right-0 left-0 z-50 max-h-72 overflow-y-auto rounded-md border p-1 shadow-md outline-none',
+        'bg-popover text-popover-foreground absolute right-0 left-0 z-50 max-h-72 overflow-y-auto rounded-md p-1 shadow-md outline-none',
         position === 'bottom' ? 'origin-top' : 'origin-bottom',
         className,
       )}

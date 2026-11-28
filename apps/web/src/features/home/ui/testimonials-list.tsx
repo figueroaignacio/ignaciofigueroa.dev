@@ -114,7 +114,7 @@ export function TestimonialsList({ testimonials }: { testimonials: TestimonialDa
             </div>
           </Collapsible.Content>
           <div className="pt-8 sm:ps-14">
-            <Collapsible.Trigger className="inline-flex min-h-11 w-auto items-center rounded-full bg-secondary px-5 text-[15px] font-medium transition-colors hover:bg-foreground hover:text-background">
+            <Collapsible.Trigger className="inline-flex min-h-11 w-auto items-center rounded-full bg-secondary px-5 shadow-xs text-[15px] font-medium transition-colors hover:bg-foreground hover:text-background">
               {expanded ? t('showLess') : t('showMore')}
             </Collapsible.Trigger>
           </div>
