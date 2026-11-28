@@ -2,6 +2,7 @@
   "projectItem": {
     "actions": {
       "details": "Ver más detalles",
+      "detailsLabel": "Ver más detalles de {title}",
       "source": "Repositorio",
       "preview": "Sitio web"
     },
@@ -12,11 +13,17 @@
   },
   "projectSummary": {
     "button": "Resumir con IA",
-    "loading": "Resumiendo...",
-    "error": "No se pudo generar el resumen. Por favor, intentá de nuevo.",
+    "loading": "Resumiendo el proyecto",
+    "error": "No se pudo generar el resumen.",
+    "rate": "Muchos pedidos seguidos. Probá en un minuto.",
     "retry": "Reintentar",
-    "dismiss": "Cerrar resumen",
-    "title": "Resumen IA"
+    "dismiss": "Cerrar",
+    "dismissLabel": "Cerrar el resumen",
+    "title": "Resumen con IA",
+    "quota": {
+      "title": "Por hoy no quedan resúmenes.",
+      "body": "Vuelven mañana. El detalle completo del proyecto está acá abajo."
+    }
   },
   "ctaCv": {
     "url": "/pdf/cv_ignacio_figueroa_frontend_product_engineer_es.pdf",
@@ -185,7 +192,12 @@
     "submit": "Enviar",
     "sending": "Enviando...",
     "success": "Mensaje enviado. Te respondo pronto.",
-    "error": "Error al enviar. Intentá de nuevo o mandá mail directo.",
+    "failed": {
+      "title": "No se pudo mandar.",
+      "body": "Tu mensaje sigue acá. Probá de nuevo o mandalo desde tu mail a {email}.",
+      "openMail": "Abrir en mi mail",
+      "retry": "Reintentar"
+    },
     "sendAnother": "Enviar otro"
   },
   "console": {

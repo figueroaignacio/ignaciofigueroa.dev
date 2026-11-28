@@ -1,27 +1,22 @@
 'use client';
 
-import { SendIcon } from '@/shared/components/icons';
+import { AlertCircleIcon, MailIcon, SendIcon } from '@/shared/components/icons';
 import { AssistantStroll } from '@/features/assistant/ui/assistant-stroll';
 import { Button } from '@/shared/components/ui/button';
+import { buttonVariants } from '@/shared/components/ui/button-variants';
 import { Callout } from '@/shared/components/ui/callout';
 import { Input, inputVariants } from '@/shared/components/ui/input';
 import { cn } from '@/shared/lib/cn';
 import { useTranslations } from 'next-intl';
-import { useActionState, useEffect, useId, useRef, useState } from 'react';
-import { sendEmail } from '../actions/send-email';
+import { useEffect, useId, useRef, useState } from 'react';
+import { sendContactEmailAction } from '../actions/send-email';
+
+const CONTACT = 'contact@ignaciofigueroa.dev';
 
 const field =
   'rounded-none border-0 border-b border-foreground/15 bg-transparent px-0 shadow-none inset-shadow-none transition-colors focus-visible:border-foreground/60 focus-visible:ring-0 dark:bg-transparent';
 
-type ContactFormState = {
-  error: string | null;
-  success: boolean;
-};
-
-const initialState: ContactFormState = {
-  error: null,
-  success: false,
-};
+type Status = 'idle' | 'sending' | 'sent' | 'failed';
 
 export function ContactForm({ compact = false }: { compact?: boolean }) {
   const [attempt, setAttempt] = useState(0);
@@ -34,16 +29,19 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
 function ContactFormFields({ compact, onReset }: { compact: boolean; onReset: () => void }) {
   const uid = useId();
   const t = useTranslations('components.contactForm');
-  const [state, formAction, isPending] = useActionState(sendEmail, initialState);
+  const [status, setStatus] = useState<Status>('idle');
+  const [message, setMessage] = useState('');
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const locked = isPending || state.success;
+  const isPending = status === 'sending';
+  const sent = status === 'sent';
+  const locked = isPending || sent;
 
   useEffect(() => {
     const stage = document.getElementById('contact');
     if (!stage) return;
-    stage.toggleAttribute('data-sent', state.success);
+    stage.toggleAttribute('data-sent', sent);
     return () => stage.removeAttribute('data-sent');
-  }, [state.success]);
+  }, [sent]);
 
   const handleInput = () => {
     if (textareaRef.current) {
@@ -52,14 +50,30 @@ function ContactFormFields({ compact, onReset }: { compact: boolean; onReset: ()
     }
   };
 
-  const errorMessage =
-    state.error === 'Missing fields' || state.error === 'Internal Server Error'
-      ? t('error')
-      : state.error;
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (isPending) return;
+    const data = new FormData(event.currentTarget);
+    setStatus('sending');
+    try {
+      const result = await sendContactEmailAction({
+        name: String(data.get('name') ?? ''),
+        email: String(data.get('email') ?? ''),
+        message: String(data.get('message') ?? ''),
+      });
+      if (!result.success) console.error('Contact email failed:', result.error);
+      setStatus(result.success ? 'sent' : 'failed');
+    } catch (error) {
+      console.error('Contact email failed:', error);
+      setStatus('failed');
+    }
+  };
+
+  const mailto = `mailto:${CONTACT}?body=${encodeURIComponent(message)}`;
 
   return (
     <div className="w-full">
-      <form action={formAction} className="space-y-6">
+      <form onSubmit={handleSubmit} className="space-y-6">
         <div className={cn('grid grid-cols-1 gap-x-6 gap-y-5', !compact && 'md:grid-cols-2')}>
           <Input
             id={`${uid}-name`}
@@ -96,6 +110,7 @@ function ContactFormFields({ compact, onReset }: { compact: boolean; onReset: ()
             placeholder={t('messagePlaceholder')}
             rows={3}
             onInput={handleInput}
+            onChange={(event) => setMessage(event.target.value)}
             className={cn(
               inputVariants(),
               field,
@@ -104,7 +119,7 @@ function ContactFormFields({ compact, onReset }: { compact: boolean; onReset: ()
           />
         </Input.Wrapper>
 
-        {state.success && (
+        {sent && (
           <div className="courier-track" aria-hidden="true">
             <AssistantStroll className="courier" carrying />
           </div>
@@ -113,29 +128,45 @@ function ContactFormFields({ compact, onReset }: { compact: boolean; onReset: ()
         <div
           className={cn(
             'flex flex-col justify-between gap-4',
-            !compact && 'sm:flex-row sm:items-center',
+            !compact && status !== 'failed' && 'sm:flex-row sm:items-center',
           )}
         >
           <div className="flex-1" aria-live="polite">
-            {state.error && (
-              <Callout variant="danger" className="animate-in fade-in slide-in-from-top-1">
-                <Callout.Content className="text-current">{errorMessage}</Callout.Content>
+            {status === 'failed' && (
+              <Callout
+                variant="danger"
+                role="alert"
+                icon={<AlertCircleIcon className="size-4" />}
+                className="animate-in fade-in slide-in-from-top-1"
+              >
+                <p className="text-sm leading-relaxed">
+                  <strong className="font-semibold">{t('failed.title')}</strong>{' '}
+                  {t('failed.body', { email: CONTACT })}
+                </p>
               </Callout>
             )}
-            {state.success && (
+            {sent && (
               <Callout variant="success" className="animate-in fade-in slide-in-from-top-1">
                 <Callout.Content className="text-current">{t('success')}</Callout.Content>
               </Callout>
             )}
           </div>
-          {state.success ? (
+          {sent ? (
             <Button type="button" variant="outline" onClick={onReset}>
               {t('sendAnother')}
             </Button>
           ) : (
-            <Button type="submit" loading={isPending} rightIcon={<SendIcon className="size-4" />}>
-              {isPending ? t('sending') : t('submit')}
-            </Button>
+            <div className="flex flex-wrap items-center justify-end gap-2">
+              {status === 'failed' && (
+                <a href={mailto} className={buttonVariants({ variant: 'outline' })}>
+                  <MailIcon className="size-4" />
+                  {t('failed.openMail')}
+                </a>
+              )}
+              <Button type="submit" loading={isPending} rightIcon={<SendIcon className="size-4" />}>
+                {isPending ? t('sending') : status === 'failed' ? t('failed.retry') : t('submit')}
+              </Button>
+            </div>
           )}
         </div>
       </form>

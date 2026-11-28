@@ -58,6 +58,14 @@
     "search": "Search the laptop",
     "showApps": "Show apps",
     "noResults": "Nothing by that name",
-    "dash": "Dash"
+    "dash": "Dash",
+    "links": "Links"
+  },
+  "dock": {
+    "sections": "Sections",
+    "preferences": "Preferences",
+    "themeDark": "Switch to dark mode",
+    "themeLight": "Switch to light mode",
+    "locale": "View in Spanish"
   }
 }

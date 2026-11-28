@@ -1,5 +1,4 @@
 import { ContactSection } from '@/features/home/ui/contact-section';
-import { HomeHero } from '@/features/home/ui/home-hero';
 import { routing } from '@/i18n/routing';
 import { ConsoleGreeting } from '@/shared/components/console-greeting';
 import { Dock } from '@/shared/components/dock';
@@ -26,7 +25,6 @@ export default async function MainLayout({ children, params }: LocaleLayoutProps
     <div id="app-shell" className="min-h-screen flex flex-col overflow-x-clip">
       <div className="reveal-cover flex flex-1 flex-col">
         <main id="main-content" className="split-main page-frame flex-1" tabIndex={-1}>
-          <HomeHero />
           {children}
         </main>
       </div>

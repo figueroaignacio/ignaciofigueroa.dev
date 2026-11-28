@@ -58,6 +58,14 @@
     "search": "Buscar en la laptop",
     "showApps": "Mostrar aplicaciones",
     "noResults": "Nada con ese nombre",
-    "dash": "Dash"
+    "dash": "Dash",
+    "links": "Enlaces"
+  },
+  "dock": {
+    "sections": "Secciones",
+    "preferences": "Preferencias",
+    "themeDark": "Pasar a modo oscuro",
+    "themeLight": "Pasar a modo claro",
+    "locale": "Ver en inglés"
   }
 }

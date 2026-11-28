@@ -27,11 +27,11 @@ export function ProjectCard({
     <Frame className="tilt-card bg-card" {...tilt}>
       <Frame.Header className="px-2.5 py-2 flex-row flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
         <div className="flex min-w-0 flex-wrap items-baseline gap-x-2.5 gap-y-1.5">
-          <h3 className="type-item-title text-foreground">
+          <h2 className="type-item-title text-foreground">
             <Link href={`/projects/${slug}`} className="hover:text-brand-text transition-colors">
               {title}
             </Link>
-          </h3>
+          </h2>
           {labelList.length > 0 && (
             <span className="flex flex-wrap items-center gap-1.5">
               {labelList.map((label) => (
@@ -51,13 +51,13 @@ export function ProjectCard({
           )}
         </div>
 
-        <div className="flex items-center gap-4 text-xs font-mono">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono">
           {demo && (
             <a
               href={demo}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-brand-text transition-colors"
+              className="inline-flex min-h-6 items-center text-muted-foreground hover:text-brand-text transition-colors"
             >
               {t('preview')}
             </a>
@@ -67,14 +67,15 @@ export function ProjectCard({
               href={repository}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-brand-text transition-colors"
+              className="inline-flex min-h-6 items-center text-muted-foreground hover:text-brand-text transition-colors"
             >
               {t('source')}
             </a>
           )}
           <Link
             href={`/projects/${slug}`}
-            className="text-muted-foreground hover:text-brand-text transition-colors"
+            aria-label={t('detailsLabel', { title: title ?? '' })}
+            className="inline-flex min-h-6 items-center text-muted-foreground hover:text-brand-text transition-colors"
           >
             {t('details')}
           </Link>

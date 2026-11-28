@@ -12,5 +12,14 @@
     "actionHome": "Volver al inicio",
     "actionProjects": "Proyectos",
     "reportLead": "¿Te llegó un link roto? Avisame a"
+  },
+  "error": {
+    "label": "error",
+    "titleLead": "Algo se rompió",
+    "titleRest": "de este lado",
+    "description": "Esta página no terminó de cargar. El resto del sitio sigue andando.",
+    "actionsLabel": "Salidas",
+    "retry": "Reintentar",
+    "home": "Volver al inicio"
   }
 }

@@ -48,6 +48,10 @@ interface DockItem {
   sectionId?: string;
 }
 
+function capitalize(label: string, locale: string) {
+  return label.charAt(0).toLocaleUpperCase(locale) + label.slice(1);
+}
+
 export function Dock() {
   const pathname = usePathname();
   const t = useTranslations('ui');
@@ -75,13 +79,13 @@ export function Dock() {
       },
       ...SECTION_IDS.map((id) => ({
         key: id,
-        label: sectionLabels[id] ?? id,
+        label: capitalize(sectionLabels[id] ?? id, locale),
         href: `/#${id}`,
         sectionId: id,
         icon: SECTION_ICONS[id],
       })),
     ];
-  }, [navigation, sectionLabels]);
+  }, [navigation, sectionLabels, locale]);
 
   const assistantLabel =
     navigation.find((item) => item.href === '/assistant')?.label ?? 'assistant';
@@ -101,7 +105,7 @@ export function Dock() {
   const [mounted, setMounted] = useState(false);
   const nextLocale = (locales.find((option) => option !== locale) ?? locale) as Locale;
   const isDark = mounted && resolvedTheme === 'dark';
-  const themeLabel = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+  const themeLabel = isDark ? t('dock.themeLight') : t('dock.themeDark');
   const autoHidden = useDockAutoHide();
   // Matches the breakpoint that opens up --chat-inset in globals.css.
   const [isDesktop, setIsDesktop] = useState(false);
@@ -320,7 +324,7 @@ export function Dock() {
         <DockBar
           floating={false}
           hidden={autoHidden && !isChatOpen && desk.mode === 'reading'}
-          label="Main Navigation"
+          label={t('dock.sections')}
           itemSize={isCompact ? 34 : 40}
           className={cn(isCompact && 'gap-0.5')}
         >
@@ -353,7 +357,7 @@ export function Dock() {
         <DockBar
           floating={false}
           hidden={autoHidden && !isChatOpen && desk.mode === 'reading'}
-          label="Preferences"
+          label={t('dock.preferences')}
           itemSize={isCompact ? 34 : 40}
           className={cn(isCompact && 'gap-0.5')}
         >
@@ -373,7 +377,7 @@ export function Dock() {
             {isDark ? <SunIcon /> : <MoonIcon />}
           </DockBar.Item>
           <DockBar.Item
-            label={`Switch to ${nextLocale}`}
+            label={t('dock.locale')}
             disabled={isLocalePending}
             onClick={() =>
               startLocaleTransition(() => {

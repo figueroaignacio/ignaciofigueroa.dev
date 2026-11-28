@@ -2,6 +2,7 @@
   "projectItem": {
     "actions": {
       "details": "Learn more",
+      "detailsLabel": "More details on {title}",
       "source": "Repository",
       "preview": "Website"
     },
@@ -12,11 +13,17 @@
   },
   "projectSummary": {
     "button": "Summarize with AI",
-    "loading": "Summarizing...",
-    "error": "Could not generate summary. Please try again.",
-    "retry": "Retry",
-    "dismiss": "Dismiss summary",
-    "title": "AI Summary"
+    "loading": "Summarizing the project",
+    "error": "Couldn't write the summary.",
+    "rate": "Too many requests in a row. Try again in a minute.",
+    "retry": "Try again",
+    "dismiss": "Close",
+    "dismissLabel": "Close the summary",
+    "title": "AI summary",
+    "quota": {
+      "title": "No summaries left today.",
+      "body": "They're back tomorrow. The full project write-up is right below."
+    }
   },
   "ctaCv": {
     "url": "/pdf/cv_ignacio_figueroa_frontend_product_engineer_en.pdf",
@@ -185,7 +192,12 @@
     "submit": "Send",
     "sending": "Sending...",
     "success": "Message sent. I'll reply soon.",
-    "error": "Failed to send. Try again or use direct email.",
+    "failed": {
+      "title": "It didn't send.",
+      "body": "Your message is still here. Try again, or send it from your mail to {email}.",
+      "openMail": "Open in my mail",
+      "retry": "Try again"
+    },
     "sendAnother": "Send another"
   },
   "console": {

@@ -1,6 +1,7 @@
 import { DeskBootScript } from '@/features/desk/ui/desk-boot-script';
 import { DeskObjects } from '@/features/desk/widgets/desk-objects';
 import { DeskStage } from '@/features/desk/widgets/desk-stage';
+import { HomeHero } from '@/features/home/ui/home-hero';
 import { HomeView } from '@/features/home/views/home-view';
 import { BASE_URL } from '@/shared/lib/constants';
 import { getContentFreshness } from '@/shared/lib/content-freshness';
@@ -66,6 +67,7 @@ export default async function HomePage({ params }: HomePageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <HomeHero />
       <DeskBootScript />
       <DeskStage />
       <DeskObjects locale={locale} />

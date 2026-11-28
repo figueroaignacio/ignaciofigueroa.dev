@@ -1,5 +1,6 @@
 'use client';
 
+import { Tabs } from '@/shared/components/ui/tabs';
 import { useCountUp } from '@/shared/hooks/use-count-up';
 import { useQueryTab } from '@/shared/hooks/use-query-tab';
 import { useTranslations } from 'next-intl';
@@ -20,7 +21,14 @@ export function GithubStatsClient({
   const [totalRef, total] = useCountUp<HTMLDivElement>(currentYearData.totalContributions);
 
   return (
-    <div className="flex flex-col gap-8" data-reveal>
+    <Tabs
+      value={activeYear}
+      onValueChange={setActiveYear}
+      variant="ghost"
+      size="sm"
+      className="flex flex-col gap-8"
+      data-reveal
+    >
       <p className="max-w-[52ch] text-[15px] leading-relaxed">{t('description')}</p>
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div ref={totalRef}>
@@ -29,13 +37,9 @@ export function GithubStatsClient({
             value={total.toLocaleString()}
           />
         </div>
-        <GithubYearTabs
-          activeYear={activeYear}
-          availableYears={availableYears}
-          onChange={setActiveYear}
-        />
+        <GithubYearTabs availableYears={availableYears} />
       </div>
-      <div>
+      <Tabs.Content value={activeYear} className="mt-0 rounded-md">
         <GithubContributionCalendar
           activeYear={activeYear}
           contributions={currentYearData.contributions}
@@ -45,7 +49,7 @@ export function GithubStatsClient({
           lessLabel={t('grid.less')}
           moreLabel={t('grid.more')}
         />
-      </div>
-    </div>
+      </Tabs.Content>
+    </Tabs>
   );
 }

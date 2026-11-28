@@ -12,5 +12,14 @@
     "actionHome": "Back to home",
     "actionProjects": "Projects",
     "reportLead": "Found a broken link? Let me know at"
+  },
+  "error": {
+    "label": "error",
+    "titleLead": "Something broke",
+    "titleRest": "on my end",
+    "description": "This page didn't finish loading. The rest of the site still works.",
+    "actionsLabel": "Ways out",
+    "retry": "Try again",
+    "home": "Back home"
   }
 }

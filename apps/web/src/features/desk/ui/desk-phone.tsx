@@ -9,6 +9,7 @@ export function DeskPhone({ path }: { path: string }) {
   const t = useTranslations('components.contactForm');
   const tPages = useTranslations('pages.contact');
   const tHome = useTranslations('sections.home');
+  const tUi = useTranslations('ui');
   const [email, ...socials] = SOCIAL_LINKS;
 
   return (
@@ -40,7 +41,7 @@ export function DeskPhone({ path }: { path: string }) {
           </div>
         </div>
 
-        <nav aria-label="Links" className="desk-island desk-contact-links">
+        <nav aria-label={tUi('desk.links')} className="desk-island desk-contact-links">
           <span className="font-code px-1.5 pb-1.5 text-xs text-muted-foreground">./links</span>
           {socials.map((link) => (
             <a

@@ -54,14 +54,3 @@ export async function sendContactEmailAction(fields: {
     };
   }
 }
-
-export async function sendEmail(
-  prevState: ContactFormState,
-  formData: FormData,
-): Promise<ContactFormState> {
-  const name = formData.get('name') as string;
-  const email = formData.get('email') as string;
-  const message = formData.get('message') as string;
-
-  return sendContactEmailAction({ name, email, message });
-}
