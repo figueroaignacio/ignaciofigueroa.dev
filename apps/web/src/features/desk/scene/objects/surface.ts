@@ -56,7 +56,7 @@ export function createSurface(materials: Materials): Surface {
     pad.geometry.dispose();
     pad.geometry = slab(width, depth, 0.0035, 0.02, 0.0008);
     pad.position.set(x, 0, z);
-    higo.position.set(x - width / 2 + width * 0.35, 0.0036, z + depth / 2 - 0.028);
+    higo.position.set(x - width / 2 + width * 0.289, 0.0036, z + depth / 2 - 0.028);
   };
 
   group.add(wood, wall, pad, higo);

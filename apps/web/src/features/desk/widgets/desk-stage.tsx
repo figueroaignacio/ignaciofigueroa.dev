@@ -347,7 +347,10 @@ export function DeskStage() {
 
   useEffect(() => {
     if (desk.mode !== 'on') return;
+    const onKeyUp = (event: KeyboardEvent) => sceneRef.current?.typeKey(event.code, false);
+    const onBlur = () => sceneRef.current?.releaseKeys();
     const onKeyDown = (event: KeyboardEvent) => {
+      if (!event.repeat) sceneRef.current?.typeKey(event.code, true);
       if (event.defaultPrevented) return;
       const state = deskStore.getState();
       if (event.key === 'Escape') {
@@ -362,10 +365,14 @@ export function DeskStage() {
       }
     };
     window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('keyup', onKeyUp);
+    window.addEventListener('blur', onBlur);
     window.addEventListener('hashchange', deskStore.syncHash);
     window.addEventListener('popstate', deskStore.syncHash);
     return () => {
       window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
+      window.removeEventListener('blur', onBlur);
       window.removeEventListener('hashchange', deskStore.syncHash);
       window.removeEventListener('popstate', deskStore.syncHash);
     };

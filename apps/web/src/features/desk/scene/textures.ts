@@ -319,6 +319,32 @@ export function keycapTexture(fonts: SceneFonts) {
   });
 }
 
+export interface KeyLegend {
+  label: string;
+  x: number;
+  y: number;
+}
+
+export function keyLegendTexture(
+  fonts: SceneFonts,
+  legends: KeyLegend[],
+  span: number,
+  rows: number,
+) {
+  const width = 2048;
+  const unit = width / span;
+  return paint(width, Math.round(unit * rows), (g) => {
+    g.fillStyle = '#c4c4c8';
+    g.textBaseline = 'top';
+    for (const { label, x, y } of legends) {
+      if (!label) continue;
+      const size = label.length > 1 ? 0.19 : 0.27;
+      g.font = `500 ${Math.round(unit * size)}px ${fonts.sans}`;
+      g.fillText(label, (x + 0.16) * unit, (y + 0.14) * unit);
+    }
+  });
+}
+
 export function badgeTexture(
   fonts: SceneFonts,
   strings: SceneStrings,

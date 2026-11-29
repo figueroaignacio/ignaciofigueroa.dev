@@ -4,7 +4,7 @@ import type { DeskObjectKey, DeskVariant, DeskView } from './types';
 
 const SCREEN_RAISE = 0.04;
 
-export type PropKey = DeskObjectKey | 'mouse' | 'earbuds';
+export type PropKey = DeskObjectKey | 'mouse' | 'earbuds' | 'keyboard';
 
 type Placement = [x: number, z: number, turn: number];
 
@@ -32,9 +32,10 @@ export const LAYOUTS: Record<DeskVariant, Layout> = {
       sheet: [0.185, 0.208, 0.1],
       mouse: [0.2835, 0.015, -0.1],
       earbuds: [0.385, 0.03, 0.3],
+      keyboard: [-0.012, 0.166, -0.025],
       books: [0.393, 0.145, -0.14],
       photos: [-0.218, 0.157, 0],
-      board: [0.028, 0.154, 0.035],
+      board: [-0.128, -0.035, Math.PI / 2 + 0.03],
     },
     hidden: [],
   },
@@ -52,11 +53,12 @@ export const LAYOUTS: Record<DeskVariant, Layout> = {
       sheet: [0.13, 0.42, 0.07],
       mouse: [0.17, 0.17, -0.1],
       earbuds: [-0.02, -0.235, 0.3],
+      keyboard: [0, 0.3, 0],
       books: [0, -0.37, 0.12],
       photos: [-0.04, 0.3, 0],
       board: [0, 0.165, 0.04],
     },
-    hidden: ['mouse', 'earbuds'],
+    hidden: ['mouse', 'earbuds', 'keyboard'],
   },
 };
 
@@ -71,6 +73,7 @@ export const SCALE: Record<PropKey, number> = {
   sheet: 0.6,
   mouse: 0.62,
   earbuds: 0.8,
+  keyboard: 0.58,
   books: 0.7,
   photos: 0.62,
   board: 0.62,

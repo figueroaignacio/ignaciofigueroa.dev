@@ -14,6 +14,7 @@ import {
 import { createMaterials, type Materials } from './materials';
 import { createMate, createThermos } from './objects/drinks';
 import { createBoard, createBooks, createPhotos } from './objects/extras';
+import { createKeyboard, type Keyboard } from './objects/keyboard';
 import { createLaptop, SCREEN_SIZE, screenPose, type Laptop } from './objects/laptop';
 import {
   createAskKey,
@@ -116,6 +117,7 @@ export class DeskScene {
   private readonly surface: Surface;
   private readonly laptop: Laptop;
   private readonly askKey: AskKey;
+  private readonly keyboard: Keyboard;
   private readonly props = new Map<PropKey, THREE.Group>();
   private readonly baseY = new Map<PropKey, number>();
   private readonly lifts = new Map<DeskObjectKey, number>();
@@ -177,6 +179,7 @@ export class DeskScene {
 
     this.laptop = createLaptop(this.materials, fonts, strings, assets, this.wake);
     this.askKey = createAskKey(this.materials, fonts);
+    this.keyboard = createKeyboard(fonts);
 
     this.register('laptop', this.laptop.group);
     this.register('ask', this.askKey.group);
@@ -188,6 +191,7 @@ export class DeskScene {
     this.register('sheet', createFolder(fonts, assets, this.wake));
     this.register('mouse', createMouse(this.materials));
     this.register('earbuds', createEarbuds(this.materials));
+    this.register('keyboard', this.keyboard.group);
     this.register('books', createBooks(this.materials, fonts));
     this.register('photos', createPhotos(this.materials, assets.people, this.wake));
     this.register('board', createBoard(this.materials));
@@ -303,6 +307,16 @@ export class DeskScene {
 
   pressAsk() {
     this.press = 1;
+    this.wake();
+  }
+
+  typeKey(code: string, down: boolean) {
+    this.keyboard.press(code, down);
+    this.wake();
+  }
+
+  releaseKeys() {
+    this.keyboard.release();
     this.wake();
   }
 
@@ -517,6 +531,7 @@ export class DeskScene {
     this.press = still ? 0 : this.press * Math.exp(-dt * 7);
     this.askKey.cap.position.y = 0.0105 - this.press * 0.0045;
     this.askKey.light.intensity = still ? 0.06 : 0.055 + Math.sin(time / 620) * 0.03;
+    const typing = this.keyboard.step(dt, still);
 
     this.renderer.render(this.scene, this.camera);
     this.options.onFrame();
@@ -527,7 +542,8 @@ export class DeskScene {
       Math.abs(this.lidVelocity) < 1e-4 &&
       this.press < 0.002 &&
       Math.abs(this.cover - coverGoal) < 0.002 &&
-      !moving;
+      !moving &&
+      !typing;
     if (settled && time > this.awakeUntil) {
       this.running = false;
       this.renderer.setAnimationLoop(null);
