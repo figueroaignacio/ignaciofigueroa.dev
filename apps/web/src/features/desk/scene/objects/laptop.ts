@@ -190,7 +190,7 @@ export function createLaptop(
 
   const tag = decal(
     tagTexture(strings.openTag, fonts, {
-      background: '#f8894b',
+      background: '#eae14a',
       color: '#141414',
       radius: 6,
       width: 512,

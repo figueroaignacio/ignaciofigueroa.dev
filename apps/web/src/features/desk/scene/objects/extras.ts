@@ -38,7 +38,7 @@ const BOOKS: BookSpec[] = [
   },
   {
     title: 'React',
-    cover: 0xf8894b,
+    cover: 0xeae14a,
     ink: '#08222f',
     width: 0.148,
     depth: 0.108,
