@@ -219,5 +219,22 @@
     "deploy": "deploy",
     "place": "Escrito en Buenos Aires, con mate",
     "source": "Ver el código"
+  },
+  "contactLetter": {
+    "greeting": "Hola Ignacio, soy",
+    "from": "y te escribo desde",
+    "tell": "Te cuento:",
+    "nameLabel": "Tu nombre",
+    "namePlaceholder": "tu nombre",
+    "emailLabel": "Tu email",
+    "emailPlaceholder": "tu email",
+    "messageLabel": "Tu mensaje",
+    "messagePlaceholder": "en qué estás trabajando y cómo te puedo ayudar",
+    "submit": "Mandar la carta",
+    "sending": "Mandando…",
+    "done": "Listo, {name}. Te respondo a <email></email> en cuanto lo lea.",
+    "doneName": "gracias",
+    "another": "Escribir otra",
+    "direct": "o directo a"
   }
 }

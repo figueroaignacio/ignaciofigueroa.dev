@@ -214,5 +214,22 @@
     "deploy": "deploy",
     "place": "Written in Buenos Aires, over mate",
     "source": "View the source"
+  },
+  "contactLetter": {
+    "greeting": "Hi Ignacio, I'm",
+    "from": "and I'm writing from",
+    "tell": "Here's the thing:",
+    "nameLabel": "Your name",
+    "namePlaceholder": "your name",
+    "emailLabel": "Your email",
+    "emailPlaceholder": "your email",
+    "messageLabel": "Your message",
+    "messagePlaceholder": "what you're working on and how I can help",
+    "submit": "Send the letter",
+    "sending": "Sending…",
+    "done": "Done, {name}. I'll reply to <email></email> as soon as I read it.",
+    "doneName": "thanks",
+    "another": "Write another",
+    "direct": "or straight to"
   }
 }

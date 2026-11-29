@@ -142,11 +142,8 @@
     isolation: isolate;
     overflow: hidden;
     display: flex;
-    flex: 1;
-    align-items: flex-end;
-    min-block-size: calc(100dvh - 1.5rem);
     margin: 0.75rem 0.625rem 0.625rem;
-    padding: 4rem var(--frame-pad);
+    padding: clamp(4rem, 8vw, 6.5rem) var(--frame-pad);
     border-radius: var(--radius-xl);
     background: var(--stage);
     box-shadow: var(--elevation-xs);
@@ -156,6 +153,14 @@
     .contact-stage {
       padding-inline: clamp(2rem, 4.5vw, 4.5rem);
     }
+  }
+
+  .contact-letter-text {
+    font-size: clamp(1.75rem, 4.2vw, 2.875rem);
+    font-weight: 600;
+    line-height: 1.55;
+    letter-spacing: -0.025em;
+    text-wrap: pretty;
   }
 
   .contact-stage[data-sent] h2 {
@@ -223,7 +228,7 @@
     background: var(--brand);
     filter: blur(48px);
     will-change: transform;
-    animation: footer-drift var(--t) ease-in-out infinite alternate;
+    animation: footer-drift var(--t) ease-in-out infinite;
   }
 
   .site-footer-smoke > span:nth-child(1) {
@@ -231,10 +236,10 @@
     block-size: 70%;
     inset-inline-start: -10%;
     inset-block-end: -30%;
-    --t: 16s;
-    --dx: 12%;
-    --dy: -8%;
-    --s: 1.12;
+    --t: 10s;
+    --dx: 16%;
+    --dy: -26%;
+    --s: 1.15;
   }
 
   .site-footer-smoke > span:nth-child(2) {
@@ -242,10 +247,10 @@
     block-size: 62%;
     inset-inline-start: 26%;
     inset-block-end: -38%;
-    --t: 19s;
-    --dx: -14%;
-    --dy: -14%;
-    --s: 1.18;
+    --t: 12s;
+    --dx: -18%;
+    --dy: -34%;
+    --s: 1.22;
   }
 
   .site-footer-smoke > span:nth-child(3) {
@@ -253,10 +258,10 @@
     block-size: 76%;
     inset-inline-start: 58%;
     inset-block-end: -34%;
-    --t: 22s;
-    --dx: -16%;
-    --dy: -6%;
-    --s: 0.92;
+    --t: 14s;
+    --dx: -20%;
+    --dy: -22%;
+    --s: 0.9;
   }
 
   .site-footer-smoke > span:nth-child(4) {
@@ -265,10 +270,10 @@
     inset-inline-start: 14%;
     inset-block-end: 10%;
     opacity: 0.55;
-    --t: 13s;
-    --dx: 40%;
-    --dy: -14%;
-    --s: 1.3;
+    --t: 9s;
+    --dx: 46%;
+    --dy: -30%;
+    --s: 1.35;
   }
 
   .site-footer-smoke > span:nth-child(5) {
@@ -277,10 +282,10 @@
     inset-inline-start: 66%;
     inset-block-end: 8%;
     opacity: 0.5;
-    --t: 17s;
-    --dx: -44%;
-    --dy: -10%;
-    --s: 1.2;
+    --t: 11s;
+    --dx: -50%;
+    --dy: -26%;
+    --s: 1.25;
   }
 
   .panel-stage {
@@ -349,7 +354,14 @@
 }
 
 @keyframes footer-drift {
-  to {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  35% {
     transform: translate(var(--dx), var(--dy)) scale(var(--s));
+  }
+  70% {
+    transform: translate(calc(var(--dx) * -0.6), calc(var(--dy) * -0.35)) scale(0.94);
   }
 }
