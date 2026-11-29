@@ -3,6 +3,7 @@ import { routing } from '@/i18n/routing';
 import { ConsoleGreeting } from '@/shared/components/console-greeting';
 import { Dock } from '@/shared/components/dock';
 import { RevealObserver } from '@/shared/components/reveal-observer';
+import { SectionSpotlight } from '@/shared/components/section-spotlight';
 import { SiteFooter } from '@/shared/components/site-footer';
 import { hasLocale, type Locale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -36,6 +37,7 @@ export default async function MainLayout({ children, params }: LocaleLayoutProps
       <Dock />
       <ConsoleGreeting />
       <RevealObserver />
+      <SectionSpotlight />
     </div>
   );
 }

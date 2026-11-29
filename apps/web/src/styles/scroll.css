@@ -84,3 +84,26 @@
     transform: translateY(1.375rem) scale(1.08);
   }
 }
+
+html:not([data-desk]) :is(.hero-island, .section-island, .contact-stage, .site-footer) {
+  transition:
+    opacity 420ms ease,
+    filter 420ms ease,
+    transform 560ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 560ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html[data-spotlight]:not([data-desk])
+  :is(.hero-island, .section-island, .contact-stage, .site-footer):not([data-lit]) {
+  opacity: 0.3;
+  filter: saturate(0.3);
+}
+
+html[data-spotlight]:not([data-desk]) [data-lit] {
+  position: relative;
+  z-index: 2;
+  transform: scale(1.012);
+  box-shadow:
+    0 24px 60px oklch(0% 0 0 / 0.14),
+    0 0 0 2px var(--foreground);
+}
