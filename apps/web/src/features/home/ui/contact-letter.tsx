@@ -12,7 +12,7 @@ import { sendContactEmailAction } from '../actions/send-email';
 const CONTACT = 'contact@ignaciofigueroa.dev';
 
 const blank =
-  'mx-1 min-w-0 rounded-sm border-0 border-b-2 border-dashed border-foreground/30 bg-transparent px-1 font-[inherit] text-foreground transition-colors placeholder:text-muted-foreground focus:border-solid focus:border-foreground focus:bg-brand focus:text-brand-foreground focus:outline-none disabled:opacity-60';
+  'mx-1 min-w-0 rounded-t-sm border-0 border-b-2 border-dashed border-foreground/30 bg-transparent px-1 font-[inherit] text-foreground transition-colors placeholder:text-muted-foreground focus:border-solid focus:border-foreground focus:bg-brand focus:text-brand-foreground focus:outline-none disabled:opacity-60';
 
 type Status = 'idle' | 'sending' | 'sent' | 'failed';
 
