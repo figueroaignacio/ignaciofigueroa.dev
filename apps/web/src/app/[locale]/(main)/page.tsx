@@ -4,6 +4,7 @@ import { DeskStage } from '@/features/desk/widgets/desk-stage';
 import { HomeHero } from '@/features/home/ui/home-hero';
 import { HomeView } from '@/features/home/views/home-view';
 import { BASE_URL } from '@/shared/lib/constants';
+import { ogImages } from '@/shared/lib/og-image';
 import { getContentFreshness } from '@/shared/lib/content-freshness';
 import {
   buildPersonNode,
@@ -99,14 +100,7 @@ export async function generateMetadata({ params }: HomePageProps) {
       locale: locale === 'es' ? 'es_AR' : 'en_US',
       type: 'website',
       siteName: 'Ignacio Figueroa',
-      images: [
-        {
-          url: '/images/og-image.jpg',
-          width: 1200,
-          height: 630,
-          alt: t('ogTitle'),
-        },
-      ],
+      images: ogImages(locale, t('ogTitle')),
     },
   };
 }

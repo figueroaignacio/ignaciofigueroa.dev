@@ -1,5 +1,5 @@
 <div>
-<img src="https://ignaciofigueroa.dev/images/og-image.png" alt="Ignacio Figueroa Portfolio" />
+<img src="https://ignaciofigueroa.dev/images/og/og-es.gif" alt="Ignacio Figueroa Portfolio" />
 <br />
 
 <!-- README-I18N:START -->

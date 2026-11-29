@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>OG · Limón</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; }
+  .og {
+    width: 1200px;
+    height: 630px;
+    box-sizing: border-box;
+    background: #f2ed2b;
+    color: #141414;
+    font-family: 'Hanken Grotesk', sans-serif;
+    padding: 64px 80px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .mono { font-family: 'DM Mono', monospace; font-size: 22px; }
+  .fig { transform-origin: 50% 50%; animation: spin 8s cubic-bezier(.76, 0, .24, 1) infinite; }
+  .body { display: flex; flex-direction: column; gap: 22px; }
+  h1 { margin: 0; font-size: 148px; line-height: .9; font-weight: 700; letter-spacing: -.055em; white-space: nowrap; }
+  .dot { display: inline-block; width: 26px; height: 26px; margin-left: 8px; background: #141414; animation: dot 1s linear infinite; }
+  .line { display: flex; align-items: baseline; gap: 18px; font-size: 56px; font-weight: 500; letter-spacing: -.03em; line-height: 76px; }
+  .window { height: 76px; overflow: hidden; display: inline-block; }
+  .roll { display: flex; flex-direction: column; animation: roll 8s cubic-bezier(.76, 0, .24, 1) infinite; }
+  .roll span { height: 76px; padding: 0 16px; background: #141414; color: #f2ed2b; }
+  .foot { display: flex; gap: 32px; font-family: 'DM Mono', monospace; font-size: 20px; border-top: 1px solid rgb(20 20 20 / .25); padding-top: 20px; }
+  @keyframes roll { 0%, 22% { transform: translateY(0) } 25%, 47% { transform: translateY(-76px) } 50%, 72% { transform: translateY(-152px) } 75%, 100% { transform: translateY(-228px) } }
+  @keyframes dot { 0%, 49.9% { opacity: 1 } 50%, 100% { opacity: 0 } }
+  @keyframes spin { 0%, 22% { transform: rotate(0) } 25%, 47% { transform: rotate(-12deg) } 50%, 72% { transform: rotate(0) } 75%, 97% { transform: rotate(12deg) } 100% { transform: rotate(0) } }
+</style>
+</head>
+<body>
+<div class="og">
+  <div class="top">
+    <span class="mono">./ignaciofigueroa.dev</span>
+    <svg class="fig" viewBox="0 0 256 256" width="76" height="76" aria-hidden="true"><path fill="#141414" d="M120 40L105 14.02L90 22.68L100 40C98 84 42 80 42 150A86 86 0 0 0 120 235.63ZM136 40H156C158 84 214 80 214 150A86 86 0 0 1 136 235.63V207.45A58 58 0 0 0 136 92.55Z"/></svg>
+  </div>
+  <div class="body">
+    <h1>Ignacio Figueroa<span class="dot"></span></h1>
+    <div class="line">
+      <span data-es="Construyo" data-en="I build">Construyo</span>
+      <span class="window">
+        <span class="roll">
+          <span data-es="interfaces." data-en="interfaces.">interfaces.</span>
+          <span data-es="design systems." data-en="design systems.">design systems.</span>
+          <span data-es="productos con IA." data-en="AI products.">productos con IA.</span>
+          <span data-es="interfaces." data-en="interfaces.">interfaces.</span>
+        </span>
+      </span>
+    </div>
+  </div>
+  <div class="foot">
+    <span>Frontend engineer</span><span>Buenos Aires</span><span>Reclee</span><span>NachUI</span>
+  </div>
+</div>
+<script>
+  const lang = new URLSearchParams(location.search).get('lang') ?? 'es';
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-es]').forEach((el) => { el.textContent = el.dataset[lang]; });
+</script>
+</body>
+</html>

@@ -2,6 +2,7 @@ import { routing } from '@/i18n/routing';
 import { Providers } from '@/shared/components/providers';
 import { SkipLink } from '@/shared/components/ui/skip-link';
 import { BASE_URL } from '@/shared/lib/constants';
+import { ogImages, twitterImages } from '@/shared/lib/og-image';
 import { fontCode, fontSans } from '@/shared/lib/fonts';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
@@ -126,6 +127,10 @@ export async function generateMetadata({
   return {
     ...baseMetadata,
     metadataBase: new URL(BASE_URL),
+    twitter: {
+      ...baseMetadata.twitter,
+      images: twitterImages(locale, 'Ignacio Figueroa · Frontend Engineer'),
+    },
     alternates: {
       canonical: `/${locale}`,
       languages: {
@@ -144,14 +149,7 @@ export async function generateMetadata({
       alternateLocale: isEs ? ['en_US'] : ['es_AR'],
       siteName: 'Ignacio Figueroa',
       url: `${BASE_URL}/${locale}`,
-      images: [
-        {
-          url: '/images/og-image.jpg',
-          width: 1200,
-          height: 630,
-          alt: 'Ignacio Figueroa · Frontend Engineer',
-        },
-      ],
+      images: ogImages(locale, 'Ignacio Figueroa · Frontend Engineer'),
     },
   };
 }

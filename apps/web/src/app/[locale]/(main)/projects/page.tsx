@@ -1,6 +1,7 @@
 import { getProjects } from '@/features/projects/api/projects';
 import { ProjectsIndexView } from '@/features/projects/views/projects-index-view';
 import { BASE_URL } from '@/shared/lib/constants';
+import { ogImages } from '@/shared/lib/og-image';
 import {
   buildBreadcrumbNode,
   buildWebPageNode,
@@ -99,14 +100,7 @@ export async function generateMetadata({ params }: ProjectsPageProps): Promise<M
       locale: locale === 'es' ? 'es_AR' : 'en_US',
       type: 'website',
       siteName: 'Ignacio Figueroa',
-      images: [
-        {
-          url: '/images/og-image.jpg',
-          width: 1200,
-          height: 630,
-          alt: t('ogTitle'),
-        },
-      ],
+      images: ogImages(locale, t('ogTitle')),
     },
   };
 }

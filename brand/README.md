@@ -4,12 +4,12 @@ Figueroa comes from _figueira_, the fig tree. The mark is a fig cut open: solid 
 
 ## Files
 
-| Folder    | What                                                                                                           |
-| --------- | -------------------------------------------------------------------------------------------------------------- |
-| `logo/`   | SVG masters. `symbol`, `horizontal`, `stacked`, `wordmark`, each in `ink`, `black` and `white`; `symbol-small` |
-| `png/`    | Transparent PNGs of the symbol (1024), horizontal (2400 wide) and stacked (1600 wide), ink and white           |
-| `icons/`  | `favicon.svg` (adapts to light/dark tabs), `favicon.ico`, app icons, maskable icon                             |
-| `social/` | Avatars (1024), `og-image.jpg` (photo + lockup, used by the site), `og-brand-1200x630.png` (no photo)          |
+| Folder    | What                                                                                                                                                                                                      |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `logo/`   | SVG masters. `symbol`, `horizontal`, `stacked`, `wordmark`, each in `ink`, `black` and `white`; `symbol-small`                                                                                            |
+| `png/`    | Transparent PNGs of the symbol (1024), horizontal (2400 wide) and stacked (1600 wide), ink and white                                                                                                      |
+| `icons/`  | `favicon.svg` (adapts to light/dark tabs), `favicon.ico`, app icons, maskable icon                                                                                                                        |
+| `social/` | Avatars (1024), `og-image.jpg` (photo + lockup, retired 2026-11-29), `og/og-limon.html` (source of the site OG: GIF + PNG per locale in `apps/web/public/images/og/`), `og-brand-1200x630.png` (no photo) |
 
 Every logo is outlined paths. No font is needed to display them.
 
