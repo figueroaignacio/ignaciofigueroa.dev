@@ -205,5 +205,14 @@
     "greeting": "You opened devtools. Respect.",
     "cta": "If you're hiring, or just want to talk shop:",
     "hint": "The whole site as plain text, for you or your favourite model:"
+  },
+  "footer": {
+    "navLabel": "Footer",
+    "built": "Next.js 16 · React 19 · Tailwind 4",
+    "content": "NestJS CMS · Postgres · Gemini",
+    "type": "Hanken Grotesk · DM Mono · three.js",
+    "deploy": "deploy",
+    "place": "Written in Buenos Aires, over mate",
+    "source": "View the source"
   }
 }

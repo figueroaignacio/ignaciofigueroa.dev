@@ -210,5 +210,14 @@
     "greeting": "Abriste devtools. Respeto.",
     "cta": "Si estás buscando gente, o simplemente querés hablar de código:",
     "hint": "Todo el sitio en texto plano, para vos o para tu modelo favorito:"
+  },
+  "footer": {
+    "navLabel": "Pie de página",
+    "built": "Next.js 16 · React 19 · Tailwind 4",
+    "content": "CMS en NestJS · Postgres · Gemini",
+    "type": "Hanken Grotesk · DM Mono · three.js",
+    "deploy": "deploy",
+    "place": "Escrito en Buenos Aires, con mate",
+    "source": "Ver el código"
   }
 }

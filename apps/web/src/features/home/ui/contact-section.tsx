@@ -2,45 +2,8 @@
 
 import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
+import { SOCIAL_LINKS } from '@/shared/lib/social-links';
 import { ContactForm } from './contact-form';
-
-export const SOCIAL_LINKS = [
-  {
-    id: 'email',
-    label: 'Email',
-    href: 'mailto:contact@ignaciofigueroa.dev',
-    handle: 'contact@ignaciofigueroa.dev',
-    external: false,
-  },
-  {
-    id: 'linkedin',
-    label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/figueroa-ignacio',
-    handle: '/in/figueroa-ignacio',
-    external: true,
-  },
-  {
-    id: 'github',
-    label: 'GitHub',
-    href: 'https://github.com/figueroaignacio',
-    handle: 'github.com/figueroaignacio',
-    external: true,
-  },
-  {
-    id: 'tiktok',
-    label: 'TikTok',
-    href: 'https://www.tiktok.com/@ignaciofigueroa.dev',
-    handle: '@ignaciofigueroa.dev',
-    external: true,
-  },
-  {
-    id: 'discord',
-    label: 'Discord',
-    href: 'https://discord.com/users/ignaciofigueroa',
-    handle: 'ignaciofigueroa',
-    external: true,
-  },
-];
 
 const SITE_LINKS = [
   { label: 'pics', href: 'https://pics.ignaciofigueroa.dev' },
@@ -114,17 +77,6 @@ export function ContactSection() {
             <h3 className="mb-6 text-lg font-medium tracking-[-0.02em]">{tPages('formTitle')}</h3>
             <ContactForm />
           </div>
-        </div>
-
-        <div className="flex items-center gap-4">
-          <span
-            role="img"
-            aria-label="Ignacio Figueroa"
-            className="block aspect-[1232/256] h-7 bg-foreground [mask:url(/brand/higo-horizontal.svg)_center/contain_no-repeat]"
-          />
-          <span className="font-mono text-xs text-muted-foreground">
-            © {new Date().getFullYear()} · Buenos Aires
-          </span>
         </div>
       </div>
     </section>

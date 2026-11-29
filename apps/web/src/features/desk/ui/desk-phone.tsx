@@ -1,7 +1,7 @@
 'use client';
 
 import { ContactForm } from '@/features/home/ui/contact-form';
-import { SOCIAL_LINKS } from '@/features/home/ui/contact-section';
+import { SOCIAL_LINKS } from '@/shared/lib/social-links';
 import { useTranslations } from 'next-intl';
 import { DeskObjectPanel } from './desk-object-panel';
 
