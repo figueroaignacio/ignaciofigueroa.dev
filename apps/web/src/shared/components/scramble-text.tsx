@@ -11,11 +11,9 @@ const SWEEP_EVERY_MS = 9000;
 interface ScrambleTextProps {
   text: string;
   className?: string;
-  /** `pointer` follows the cursor and sweeps on a timer; `in-view` sweeps once. */
-  mode?: 'pointer' | 'in-view';
 }
 
-export function ScrambleText({ text, className, mode = 'pointer' }: ScrambleTextProps) {
+export function ScrambleText({ text, className }: ScrambleTextProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const centers = useRef<number[]>([]);
   const vertical = useRef(false);
@@ -126,7 +124,6 @@ export function ScrambleText({ text, className, mode = 'pointer' }: ScrambleText
   useEffect(() => {
     const host = ref.current;
     if (!host) return;
-    if (mode !== 'pointer') return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (!window.matchMedia('(hover: hover)').matches) return;
 
@@ -156,27 +153,12 @@ export function ScrambleText({ text, className, mode = 'pointer' }: ScrambleText
       host.removeEventListener('pointermove', onMove);
       host.removeEventListener('pointerleave', onLeave);
     };
-  }, [mode, scrambleAt, text]);
+  }, [scrambleAt, text]);
 
   useEffect(() => {
     const host = ref.current;
     if (!host) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    if (mode === 'in-view') {
-      let done = false;
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (done || !entry?.isIntersecting) return;
-          done = true;
-          observer.disconnect();
-          sweep();
-        },
-        { threshold: 0.6 },
-      );
-      observer.observe(host);
-      return () => observer.disconnect();
-    }
 
     let onScreen = true;
     let stopSweep: (() => void) | undefined;
@@ -204,7 +186,7 @@ export function ScrambleText({ text, className, mode = 'pointer' }: ScrambleText
       stopSweep?.();
       if (sweepTimer) clearTimeout(sweepTimer);
     };
-  }, [mode, sweep]);
+  }, [sweep]);
 
   return (
     <span className={className}>

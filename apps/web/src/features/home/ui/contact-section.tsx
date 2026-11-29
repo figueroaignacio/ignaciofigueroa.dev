@@ -1,7 +1,6 @@
 'use client';
 
 import { Link } from '@/i18n/navigation';
-import { ScrambleText } from '@/shared/components/scramble-text';
 import { useTranslations } from 'next-intl';
 import { ContactForm } from './contact-form';
 
@@ -60,9 +59,7 @@ export function ContactSection() {
   return (
     <section id="contact" className="contact-stage scroll-mt-12">
       <div className="relative flex w-full flex-col gap-10 lg:gap-14" data-reveal>
-        <h2 className="type-hero">
-          <ScrambleText text={t('title')} mode="in-view" />
-        </h2>
+        <h2 className="type-hero">{t('title')}</h2>
 
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between lg:gap-16">
           <div className="flex max-w-[36rem] flex-col">

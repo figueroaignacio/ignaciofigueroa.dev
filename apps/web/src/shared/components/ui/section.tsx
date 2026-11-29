@@ -1,4 +1,3 @@
-import { ScrambleText } from '@/shared/components/scramble-text';
 import { cn } from '@/shared/lib/cn';
 
 interface SectionShellProps {
@@ -60,11 +59,7 @@ export function Section({ id, title, children, className, accessory, tone }: Sec
       className={className}
       accessory={accessory}
       tone={tone}
-      label={
-        <h2 className="type-section">
-          <ScrambleText text={title} mode="in-view" />
-        </h2>
-      }
+      label={<h2 className="type-section">{title}</h2>}
     >
       {children}
     </SectionShell>
