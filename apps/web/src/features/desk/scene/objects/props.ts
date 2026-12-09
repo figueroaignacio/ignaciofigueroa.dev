@@ -129,15 +129,15 @@ export function createBadge(
 
   const card = solid(new THREE.Mesh(slab(0.074, 0.104, 0.0014, 0.005), materials.paper));
   const face = printed(badgeTexture(fonts, strings, assets.photo, onChange), 0.074, 0.104, 0.35);
-  face.position.y = 0.0016;
+  face.position.y = 0.0024;
 
   const clip = solid(new THREE.Mesh(slab(0.016, 0.02, 0.003, 0.003, 0.0006), materials.steel));
   clip.position.set(0, 0.001, -0.059);
 
   const strap = new THREE.MeshStandardMaterial({ color: 0xeae14a, roughness: 0.85 });
   const ribbon = (turn: number, tone: number) => {
-    const geometry = new THREE.BoxGeometry(0.26, 0.0009, 0.0125);
-    geometry.translate(-0.13, 0, 0);
+    const geometry = new THREE.BoxGeometry(0.9, 0.0009, 0.0125);
+    geometry.translate(-0.45, 0, 0);
     const material = strap.clone();
     material.color.multiplyScalar(tone);
     const mesh = solid(new THREE.Mesh(geometry, material));

@@ -19,7 +19,7 @@ export function DeskObjectLayer({ testimonials }: { testimonials: DeskTestimonia
     case 'education':
       return <DeskNotebook path={pathLabel(t('education'))} />;
     case 'stack':
-      return <DeskBooks path={pathLabel(t('stack'))} />;
+      return <DeskBooks />;
     case 'testimonials':
       return <DeskPhotos path={pathLabel(t('testimonials'))} items={testimonials} />;
     case 'cv':

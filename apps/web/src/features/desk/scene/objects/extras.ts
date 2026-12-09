@@ -116,8 +116,48 @@ export function createBooks(materials: Materials, fonts: SceneFonts) {
     group.add(item);
     y += spec.height;
   });
-  group.scale.setScalar(0.82);
   return group;
+}
+
+const VOLUMES = [
+  { cover: 0x26303c, ink: '#f5f5f4', turn: 0.025 },
+  { cover: 0x141416, ink: '#f5f5f4', turn: -0.02 },
+  { cover: 0xeae14a, ink: '#1d1c08', turn: 0.015 },
+  { cover: 0xe6e2d8, ink: '#141414', turn: -0.03 },
+  { cover: 0x2f2f32, ink: '#f5f5f4', turn: 0.02 },
+];
+
+export const VOLUME_SIZE = { width: 0.108, depth: 0.148, height: 0.022 };
+
+export interface Volume {
+  group: THREE.Group;
+  turn: number;
+}
+
+export function createVolumes(materials: Materials, fonts: SceneFonts, titles: string[]) {
+  return titles.map<Volume>((title, index) => {
+    const { cover, ink, turn } = VOLUMES[index % VOLUMES.length]!;
+    const group = book(
+      { title: '', cover, ink, ...VOLUME_SIZE, turn, shift: [0, 0] },
+      materials,
+      fonts,
+      false,
+    );
+    const face = new THREE.Mesh(
+      facingUp(0.092, 0.092 * 0.3125),
+      new THREE.MeshStandardMaterial({
+        map: titleTexture(title, fonts, ink, 640, 200, 84),
+        transparent: true,
+        roughness: 0.7,
+        polygonOffset: true,
+        polygonOffsetFactor: -2,
+        polygonOffsetUnits: -2,
+      }),
+    );
+    face.position.set(0, VOLUME_SIZE.height + 0.0003, -0.045);
+    group.add(face);
+    return { group, turn };
+  });
 }
 
 const FAN: Array<[x: number, z: number, turn: number]> = [
@@ -153,17 +193,20 @@ export function createPhotos(materials: Materials, people: string[], onChange: (
   return group;
 }
 
-const LEVELS = [0x2f190f, 0x5f2d15, 0x994920, 0xcd632d, 0xf98751];
+const LEVELS = [0x23231f, 0x45431c, 0x86802a, 0xbfb738, 0xeae14a];
 const RISE = [0.0012, 0.002, 0.003, 0.0042, 0.0056];
 
-export function createBoard(materials: Materials) {
+export function createBoard(materials: Materials, columns: number, rows: number) {
   const group = new THREE.Group();
-  const columns = 17;
-  const rows = 5;
   const pitch = 0.0079;
   const size = 0.0062;
 
-  const base = solid(new THREE.Mesh(slab(0.15, 0.056, 0.006, 0.006, 0.001), materials.graphite));
+  const base = solid(
+    new THREE.Mesh(
+      slab(columns * pitch + 0.0155, rows * pitch + 0.0155, 0.006, 0.006, 0.001),
+      materials.graphite,
+    ),
+  );
   const tiles = new THREE.InstancedMesh(
     new THREE.BoxGeometry(1, 1, 1),
     new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5 }),

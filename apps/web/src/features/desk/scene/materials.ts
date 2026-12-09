@@ -12,7 +12,6 @@ export function createMaterials() {
     leather: new THREE.MeshStandardMaterial({ color: 0x5c3b27, metalness: 0, roughness: 0.74 }),
     paper: new THREE.MeshStandardMaterial({ color: 0xe6e2d8, metalness: 0, roughness: 0.92 }),
     brand: new THREE.MeshStandardMaterial({ color: 0xeae14a, metalness: 0, roughness: 0.42 }),
-    wall: new THREE.MeshStandardMaterial({ color: 0x6f7074, metalness: 0, roughness: 0.95 }),
   };
 }
 

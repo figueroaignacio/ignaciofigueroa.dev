@@ -11,7 +11,7 @@ export type DeskObjectKey =
   | 'photos'
   | 'board';
 
-export type DeskView = 'top' | 'desk' | 'screen';
+export type DeskView = 'top' | 'spread' | 'screen';
 
 export type DeskVariant = 'wide' | 'tall';
 
@@ -23,11 +23,11 @@ export interface SceneFonts {
 }
 
 export interface SceneStrings {
-  openTag: string;
   name: string;
   role: string;
   city: string;
   message: string;
+  volumes: string[];
 }
 
 export interface SceneAssets {
@@ -42,7 +42,6 @@ export interface SceneAssets {
 }
 
 export interface SceneState {
-  lid: boolean;
   view: DeskView;
   covered: boolean;
   focus: DeskObjectKey | null;

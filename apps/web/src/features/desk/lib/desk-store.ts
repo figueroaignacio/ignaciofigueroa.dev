@@ -17,7 +17,6 @@ export type DeskPanel =
 export interface DeskState {
   mode: DeskMode;
   available: boolean;
-  lid: boolean;
   panel: DeskPanel | null;
   chat: boolean;
 }
@@ -68,14 +67,9 @@ export function panelExists(panel: DeskPanel) {
   );
 }
 
-function opensLid(panel: DeskPanel | null) {
-  return panel !== null && isLaptopPanel(panel);
-}
-
 const IDLE: DeskState = {
   mode: 'reading',
   available: false,
-  lid: false,
   panel: null,
   chat: false,
 };
@@ -155,12 +149,10 @@ export const deskStore = {
   },
   boot() {
     const available = canRenderDesk();
-    const panel = panelFromHash();
     commit({
       available,
       mode: available && prefersDesk() ? 'pending' : 'reading',
-      panel,
-      lid: opensLid(panel),
+      panel: panelFromHash(),
       chat: false,
     });
   },
@@ -177,8 +169,7 @@ export const deskStore = {
     if (!state.available) return;
     remember(true);
     window.scrollTo({ top: 0, behavior: 'instant' });
-    const panel = panelFromHash();
-    commit({ mode: 'pending', panel, lid: opensLid(panel) });
+    commit({ mode: 'pending', panel: panelFromHash() });
   },
   leave() {
     remember(false);
@@ -186,28 +177,21 @@ export const deskStore = {
     commit({ mode: 'reading', panel: null, chat: false });
     if (panel) document.getElementById(panel)?.scrollIntoView({ behavior: 'instant' });
   },
-  openLid() {
-    commit({ lid: true });
-  },
-  closeLid() {
-    writeHash(null);
-    if (state.chat) window.dispatchEvent(new Event('close-chat'));
-    commit({ lid: false, panel: null, chat: false });
-  },
   openPanel(panel: DeskPanel) {
     writeHash(panel);
     if (state.chat) window.dispatchEvent(new Event('close-chat'));
-    commit({ panel, chat: false, lid: state.lid || opensLid(panel) });
+    commit({ panel, chat: false });
   },
   closePanel() {
     writeHash(null);
-    commit({ panel: null });
+    if (state.chat) window.dispatchEvent(new Event('close-chat'));
+    commit({ panel: null, chat: false });
   },
   syncHash() {
     if (state.mode === 'reading') return;
     const panel = panelFromHash();
     if (panel === state.panel) return;
-    commit({ panel, lid: state.lid || opensLid(panel) });
+    commit({ panel });
   },
   setChat(chat: boolean) {
     if (state.chat === chat) return;
@@ -216,7 +200,7 @@ export const deskStore = {
       return;
     }
     if (state.panel) writeHash(null);
-    commit({ chat, panel: null, lid: true });
+    commit({ chat, panel: null });
   },
 };
 

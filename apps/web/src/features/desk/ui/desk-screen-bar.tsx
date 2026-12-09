@@ -160,7 +160,7 @@ export function DeskScreenBar({ surface }: { surface: 'page' | 'chat' }) {
           type="button"
           className="desk-window-close"
           aria-label={t('desk.closeLaptop')}
-          onClick={deskStore.closeLid}
+          onClick={deskStore.closePanel}
         >
           <Glyph size={14} d="M6 6l12 12M18 6 6 18" />
         </button>

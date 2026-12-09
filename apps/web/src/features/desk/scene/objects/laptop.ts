@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { facingDown, facingUp, roundedRectShape, slab, solid } from '../geometry';
 import type { Materials } from '../materials';
-import { codeTexture, logoStickerTexture, stickerTexture, tagTexture } from '../textures';
+import { codeTexture, logoStickerTexture, stickerTexture } from '../textures';
 import type { SceneAssets, SceneFonts, SceneStrings } from '../types';
 
 const WIDTH = 0.32;
@@ -34,10 +34,14 @@ export interface Laptop {
   setOpen: (amount: number, brightness: number) => void;
 }
 
-export function screenPose(position: THREE.Vector3) {
-  const hinge = new THREE.Vector3(position.x, position.y + BASE + 0.0006, position.z + HINGE_Z);
+export function screenPose(position: THREE.Vector3, scale: number) {
+  const hinge = new THREE.Vector3(
+    position.x,
+    position.y + (BASE + 0.0006) * scale,
+    position.z + HINGE_Z * scale,
+  );
   const along = new THREE.Vector3(0, Math.sin(LID_OPEN), Math.cos(LID_OPEN));
-  const center = hinge.clone().addScaledVector(along, SCREEN_OFFSET);
+  const center = hinge.clone().addScaledVector(along, SCREEN_OFFSET * scale);
   const normal = new THREE.Vector3(0, -Math.cos(LID_OPEN), Math.sin(LID_OPEN));
   return { center, normal, up: along };
 }
@@ -188,23 +192,7 @@ export function createLaptop(
   nachui.position.set(-0.006, top, 0.092);
   nachui.rotation.y = 0.07;
 
-  const tag = decal(
-    tagTexture(strings.openTag, fonts, {
-      background: '#eae14a',
-      color: '#141414',
-      radius: 6,
-      width: 512,
-      height: 132,
-      size: 40,
-      pointer: true,
-    }),
-    0.118,
-    0.0305,
-  );
-  tag.position.set(0.07, top, 0.168);
-  tag.rotation.y = 0.1;
-
-  lid.add(react, claude, linux, higo, nachui, tag);
+  lid.add(react, claude, linux, higo, nachui);
 
   const setOpen = (amount: number, brightness: number) => {
     lid.rotation.x = -amount * LID_OPEN;

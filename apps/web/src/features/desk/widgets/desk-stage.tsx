@@ -1,5 +1,6 @@
 'use client';
 
+import { STACK } from '@/features/home/ui/tech-stack';
 import { HigoSplit } from '@/shared/components/higo-split';
 import { useTheme } from 'nach-themes';
 import { useTranslations } from 'next-intl';
@@ -12,23 +13,24 @@ import {
   useDesk,
   type DeskPanel,
 } from '../lib/desk-store';
-import { pathLabel } from '../lib/path-label';
 import { quadFacesViewer, quadTransform } from '../lib/screen-matrix';
 import type { DeskScene } from '../scene/desk-scene';
 import type { DeskObjectKey, DeskView, SceneState, ScreenRect } from '../scene/types';
 
-const LABELLED: DeskObjectKey[] = [
+const LABELLED = [
   'laptop',
-  'ask',
-  'mate',
   'badge',
-  'notebook',
-  'phone',
-  'sheet',
+  'mate',
   'books',
-  'photos',
   'board',
-];
+  'photos',
+  'notebook',
+  'sheet',
+  'phone',
+  'ask',
+] as const satisfies DeskObjectKey[];
+
+const VOLUMES = STACK.map((group) => group.key);
 
 const PEOPLE = ['joseph', 'kiefer', 'manuel', 'pia'].map(
   (name) => `/images/testimonials/${name}.jpg`,
@@ -37,7 +39,6 @@ const PEOPLE = ['joseph', 'kiefer', 'manuel', 'pia'].map(
 const PANEL_OBJECT: Partial<Record<DeskPanel, DeskObjectKey>> = {
   education: 'notebook',
   contact: 'phone',
-  stack: 'books',
   testimonials: 'photos',
   cv: 'sheet',
 };
@@ -71,10 +72,8 @@ function fontsReady(families: string[]) {
 }
 
 function select(key: DeskObjectKey, scene: DeskScene | null) {
-  const { lid } = deskStore.getState();
   if (key === 'laptop') {
-    if (lid) deskStore.openPanel('projects');
-    else deskStore.openLid();
+    deskStore.openPanel('projects');
     return;
   }
   if (key === 'ask') {
@@ -107,11 +106,10 @@ export function DeskStage() {
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const sceneRef = useRef<DeskScene | null>(null);
-  const labelRefs = useRef<Partial<Record<DeskObjectKey, HTMLSpanElement | null>>>({});
+  const labelRefs = useRef<Partial<Record<DeskObjectKey, HTMLButtonElement | null>>>({});
   const gluedRef = useRef<HTMLElement | null>(null);
   const [hover, setHover] = useState<DeskObjectKey | null>(null);
   const [focused, setFocused] = useState<DeskObjectKey | null>(null);
-  const [coarse, setCoarse] = useState(false);
   const [still, setStill] = useState(false);
   const [rest, setRest] = useState<ScreenRect | null>(null);
   const [absent, setAbsent] = useState<DeskObjectKey[]>([]);
@@ -121,29 +119,13 @@ export function DeskStage() {
   const screenPanel = desk.panel && isLaptopPanel(desk.panel) ? desk.panel : null;
   const surface: Surface | null = desk.mode !== 'on' ? null : desk.chat ? 'chat' : screenPanel;
   const onScreen = rest !== null;
-
-  const labels = useMemo<Record<DeskObjectKey, string>>(
-    () => ({
-      laptop: t('sectionIndex.projects'),
-      ask: t('desk.ask'),
-      mate: t('sectionIndex.about'),
-      thermos: t('sectionIndex.about'),
-      badge: t('sectionIndex.experience'),
-      notebook: t('sectionIndex.education'),
-      phone: t('sectionIndex.contact'),
-      sheet: t('desk.cv'),
-      books: t('sectionIndex.stack'),
-      photos: t('sectionIndex.testimonials'),
-      board: t('desk.contributions'),
-    }),
-    [t],
-  );
+  const pointed = hover ?? focused;
+  const lit = pointed === 'thermos' ? 'mate' : pointed;
 
   const sceneState = useMemo<SceneState>(() => {
     const onLaptop = desk.chat || Boolean(screenPanel);
-    const view: DeskView = !desk.lid ? 'top' : onLaptop ? 'screen' : 'desk';
+    const view: DeskView = onLaptop ? 'screen' : desk.panel === 'stack' ? 'spread' : 'top';
     return {
-      lid: desk.lid,
       view,
       covered: onScreen && onLaptop,
       focus: !onLaptop && desk.panel ? (PANEL_OBJECT[desk.panel] ?? null) : null,
@@ -152,32 +134,12 @@ export function DeskStage() {
       theme: resolvedTheme === 'light' ? 'light' : 'dark',
       still,
     };
-  }, [
-    absent,
-    desk.lid,
-    desk.chat,
-    desk.panel,
-    screenPanel,
-    focused,
-    onScreen,
-    resolvedTheme,
-    still,
-  ]);
+  }, [absent, desk.chat, desk.panel, screenPanel, focused, onScreen, resolvedTheme, still]);
 
   const reachable = useMemo(() => LABELLED.filter((key) => !absent.includes(key)), [absent]);
 
   const stateRef = useRef(sceneState);
   stateRef.current = sceneState;
-
-  const shownRef = useRef<DeskObjectKey[]>([]);
-  shownRef.current =
-    !browsing || !desk.lid
-      ? []
-      : coarse
-        ? reachable
-        : hover
-          ? [hover === 'thermos' ? 'mate' : hover]
-          : [];
 
   const glueRef = useRef<{ surface: Surface | null; rest: ScreenRect | null }>({
     surface: null,
@@ -204,19 +166,11 @@ export function DeskStage() {
   }, []);
 
   useEffect(() => {
-    const pointer = window.matchMedia('(pointer: coarse)');
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const sync = () => {
-      setCoarse(pointer.matches);
-      setStill(motion.matches);
-    };
+    const sync = () => setStill(motion.matches);
     sync();
-    pointer.addEventListener('change', sync);
     motion.addEventListener('change', sync);
-    return () => {
-      pointer.removeEventListener('change', sync);
-      motion.removeEventListener('change', sync);
-    };
+    return () => motion.removeEventListener('change', sync);
   }, []);
 
   useEffect(() => {
@@ -233,13 +187,9 @@ export function DeskStage() {
       for (const key of LABELLED) {
         const node = labelRefs.current[key];
         if (!node) continue;
-        if (!shownRef.current.includes(key)) {
-          node.style.opacity = '0';
-          continue;
-        }
         const point = scene.project(key);
-        node.style.opacity = point.visible ? '1' : '0';
-        node.style.transform = `translate3d(${point.x}px, ${point.y}px, 0) translate(-50%, -100%)`;
+        node.style.visibility = point.visible ? '' : 'hidden';
+        node.style.transform = `translate3d(${point.x}px, ${point.y}px, 0) translateX(-50%)`;
       }
     };
 
@@ -285,11 +235,11 @@ export function DeskStage() {
         fonts,
         assets: ASSETS,
         strings: {
-          openTag: t('desk.open'),
           name: tHome('name'),
           role: tHome('title'),
           city: tHome('status.city'),
           message: t('desk.message'),
+          volumes: VOLUMES.map((key) => t(`desk.volumes.${key}`)),
         },
         onHover: setHover,
         onSelect: (key) => select(key, scene),
@@ -328,6 +278,29 @@ export function DeskStage() {
   }, [sceneState]);
 
   useEffect(() => {
+    if (desk.mode !== 'on' || desk.panel !== 'stack') return;
+    const spread = document.querySelector<HTMLElement>('.desk-spread');
+    if (!spread) return;
+    const place = () => {
+      const slots = spread.querySelectorAll<HTMLElement>('.desk-volume');
+      sceneRef.current?.placeVolumes(
+        Array.from(slots, (slot) => {
+          const { left, top, width, height } = slot.getBoundingClientRect();
+          return { left, top, width, height };
+        }),
+      );
+    };
+    place();
+    const observer = new ResizeObserver(() => requestAnimationFrame(place));
+    observer.observe(spread);
+    spread.addEventListener('scroll', place, { passive: true });
+    return () => {
+      observer.disconnect();
+      spread.removeEventListener('scroll', place);
+    };
+  }, [desk.mode, desk.panel]);
+
+  useEffect(() => {
     const root = document.documentElement;
     if (desk.mode === 'on') root.dataset.deskFit = onScreen ? 'screen' : 'sheet';
     return () => {
@@ -356,12 +329,6 @@ export function DeskStage() {
       if (event.key === 'Escape') {
         if (state.chat) return;
         if (state.panel) deskStore.closePanel();
-        else if (state.lid) deskStore.closeLid();
-        return;
-      }
-      if (event.key !== 'Enter' || state.lid) return;
-      if (event.target === document.body || event.target === document.documentElement) {
-        deskStore.openLid();
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -394,14 +361,8 @@ export function DeskStage() {
   }, [desk.mode, desk.panel]);
 
   return (
-    <div
-      ref={stageRef}
-      className="desk-stage"
-      data-lid={desk.lid ? 'open' : 'closed'}
-      data-busy={browsing ? undefined : 'true'}
-    >
+    <div ref={stageRef} className="desk-stage" data-busy={browsing ? undefined : 'true'}>
       <canvas ref={canvasRef} className="desk-canvas" aria-hidden="true" />
-      <div className="desk-vignette" aria-hidden="true" />
 
       <div className="desk-head">
         <p role="heading" aria-level={1} className="desk-name">
@@ -412,70 +373,33 @@ export function DeskStage() {
       </div>
 
       {desk.mode === 'on' && (
-        <nav aria-label={t('desk.objects')} className="desk-objects">
+        <nav aria-label={t('desk.objects')} className="desk-labels" inert={!browsing}>
           {reachable.map((key) => (
             <button
               key={key}
+              ref={(node) => {
+                labelRefs.current[key] = node;
+              }}
               type="button"
-              tabIndex={browsing ? 0 : -1}
+              data-active={lit === key || undefined}
               onFocus={() => setFocused(key)}
               onBlur={() => setFocused(null)}
+              onPointerEnter={() => setFocused(key)}
+              onPointerLeave={() => setFocused(null)}
               onClick={() => select(key, sceneRef.current)}
             >
-              {labels[key]}
+              <span>{t(`desk.labels.${key}.name`)}</span>
+              <small>{t(`desk.labels.${key}.hint`)}</small>
             </button>
           ))}
         </nav>
       )}
-
-      <div className="desk-labels" aria-hidden="true">
-        {LABELLED.map((key) => (
-          <span
-            key={key}
-            ref={(node) => {
-              labelRefs.current[key] = node;
-            }}
-          >
-            <i />
-            {pathLabel(labels[key])}
-          </span>
-        ))}
-      </div>
 
       {desk.mode === 'pending' && (
         <>
           <HigoSplit animated className="desk-loader" />
           <p className="desk-note">{t('desk.loading')}</p>
         </>
-      )}
-
-      {browsing && (
-        <p className="desk-note">
-          {desk.lid ? (
-            <>
-              <i aria-hidden="true" />
-              {t('desk.objectsHint')}
-            </>
-          ) : (
-            <>
-              <kbd>enter</kbd>
-              {t('desk.openHint')}
-            </>
-          )}
-        </p>
-      )}
-
-      {browsing && (
-        <div className="desk-actions">
-          {desk.lid && (
-            <button type="button" onClick={deskStore.closeLid}>
-              {t('desk.closeLaptop').toLowerCase()}
-            </button>
-          )}
-          <button type="button" onClick={deskStore.leave}>
-            {t('desk.readingMode').toLowerCase()}
-          </button>
-        </div>
       )}
     </div>
   );

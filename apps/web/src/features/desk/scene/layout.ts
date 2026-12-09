@@ -1,96 +1,96 @@
 import * as THREE from 'three';
 import { SCREEN_SIZE, screenPose } from './objects/laptop';
-import type { DeskObjectKey, DeskVariant, DeskView } from './types';
+import type { DeskObjectKey, DeskVariant } from './types';
+
+export const CAMERA_FOV = 24;
 
 const SCREEN_RAISE = 0.04;
+const HALF_FOV = Math.tan(THREE.MathUtils.degToRad(CAMERA_FOV) / 2);
 
 export type PropKey = DeskObjectKey | 'mouse' | 'earbuds' | 'keyboard';
 
-type Placement = [x: number, z: number, turn: number];
+type Placement = [x: number, z: number, turn: number, scale: number];
+type Mark = [x: number, z: number];
 
 interface Layout {
-  pad: { width: number; depth: number; x: number; z: number };
-  frame: { width: number; depth: number; x: number; z: number };
-  objects: Record<PropKey, Placement>;
-  hidden: PropKey[];
+  design: { width: number; height: number; top: number; bottom: number };
+  depth: number;
+  tilt: number;
+  stretch: number;
+  objects: Partial<Record<PropKey, Placement>>;
+  labels: Partial<Record<DeskObjectKey, Mark>>;
 }
-
-export const PAD_HEIGHT = 0.0035;
 
 export const LAYOUTS: Record<DeskVariant, Layout> = {
   wide: {
-    pad: { width: 0.7, depth: 0.43, x: 0, z: 0 },
-    frame: { width: 0.93, depth: 0.58, x: 0, z: 0.022 },
+    design: { width: 1440, height: 900, top: 121, bottom: 744 },
+    depth: 0.64,
+    tilt: 0.12,
+    stretch: 1.22,
     objects: {
-      laptop: [0.074, 0, 0],
-      ask: [-0.125, 0.06, 0.07],
-      mate: [0.289, -0.117, 0],
-      thermos: [0.352, -0.196, 0.5],
-      badge: [-0.368, 0.173, -0.087],
-      notebook: [-0.244, -0.002, 0.122],
-      phone: [0.286, 0.134, -0.17],
-      sheet: [0.185, 0.208, 0.1],
-      mouse: [0.2835, 0.015, -0.1],
-      earbuds: [0.385, 0.03, 0.3],
-      keyboard: [-0.012, 0.166, -0.025],
-      books: [0.393, 0.145, -0.14],
-      photos: [-0.218, 0.157, 0],
-      board: [-0.128, -0.035, Math.PI / 2 + 0.03],
+      laptop: [-0.0035, -0.1349, 0, 0.9478],
+      keyboard: [0.0202, 0.0821, -0.02, 0.7241],
+      mouse: [0.1866, 0.0926, -0.1, 0.6289],
+      ask: [-0.159, 0.1023, 0.07, 0.9462],
+      notebook: [-0.3779, -0.1293, 0.12, 0.6992],
+      board: [-0.232, -0.1066, 1.6108, 0.9312],
+      mate: [0.1908, -0.0709, 0, 0.9723],
+      thermos: [0.3361, -0.2252, 0.5, 0.9784],
+      books: [0.4003, -0.0804, -0.12, 0.6927],
+      badge: [-0.3999, 0.14, -0.07, 1.2309],
+      photos: [-0.279, 0.1327, 0, 0.8548],
+      phone: [0.2795, 0.1323, -0.13, 0.933],
+      sheet: [0.4047, 0.1306, 0.07, 0.5839],
+      earbuds: [0.1764, 0.1945, 0.3, 0.6203],
     },
-    hidden: [],
+    labels: {
+      laptop: [-0.0036, -0.033],
+      notebook: [-0.3764, -0.033],
+      board: [-0.231, -0.033],
+      mate: [0.2018, -0.033],
+      books: [0.4064, -0.033],
+      badge: [-0.3987, 0.2071],
+      photos: [-0.2784, 0.2071],
+      ask: [-0.159, 0.1346],
+      phone: [0.2784, 0.2071],
+      sheet: [0.4029, 0.2071],
+    },
   },
   tall: {
-    pad: { width: 0.54, depth: 0.92, x: 0, z: 0.03 },
-    frame: { width: 0.6, depth: 1.04, x: 0, z: -0.005 },
+    design: { width: 390, height: 844, top: 81, bottom: 740 },
+    depth: 1.12,
+    tilt: 0.08,
+    stretch: 1.4,
     objects: {
-      laptop: [0, 0, 0],
-      ask: [-0.19, 0.2, 0.07],
-      mate: [0.16, -0.27, 0],
-      thermos: [0.21, -0.39, 0.5],
-      badge: [-0.18, 0.38, -0.09],
-      notebook: [-0.185, -0.3, 0.12],
-      phone: [0.19, 0.22, -0.17],
-      sheet: [0.13, 0.42, 0.07],
-      mouse: [0.17, 0.17, -0.1],
-      earbuds: [-0.02, -0.235, 0.3],
-      keyboard: [0, 0.3, 0],
-      books: [0, -0.37, 0.12],
-      photos: [-0.04, 0.3, 0],
-      board: [0, 0.165, 0.04],
+      laptop: [0, -0.3024, 0, 1.4199],
+      badge: [-0.1591, -0.0166, -0.07, 1.1382],
+      mate: [-0.0182, 0, 0, 1.1404],
+      books: [0.1557, -0.0046, -0.1, 0.778],
+      notebook: [-0.1581, 0.1554, 0.1, 0.5781],
+      board: [0.0001, 0.1722, -0.05, 1.2147],
+      photos: [0.1592, 0.1499, 0, 0.9506],
+      sheet: [-0.1576, 0.3519, 0.06, 0.5071],
+      phone: [0.0001, 0.3486, -0.12, 0.8626],
+      ask: [0.1569, 0.3615, 0.06, 1.6384],
     },
-    hidden: ['mouse', 'earbuds', 'keyboard'],
+    labels: {
+      laptop: [0, -0.1498],
+      badge: [-0.159, 0.0452],
+      mate: [0, 0.0452],
+      books: [0.159, 0.0452],
+      notebook: [-0.1581, 0.2327],
+      board: [0, 0.2327],
+      photos: [0.1581, 0.2327],
+      sheet: [-0.1572, 0.418],
+      phone: [0, 0.418],
+      ask: [0.1572, 0.418],
+    },
   },
 };
 
-export const SCALE: Record<PropKey, number> = {
-  laptop: 1,
-  ask: 0.82,
-  mate: 0.87,
-  thermos: 0.78,
-  badge: 1.22,
-  notebook: 0.88,
-  phone: 0.9,
-  sheet: 0.6,
-  mouse: 0.62,
-  earbuds: 0.8,
-  keyboard: 0.58,
-  books: 0.7,
-  photos: 0.62,
-  board: 0.62,
-};
-
-export const LABEL_HEIGHT: Record<DeskObjectKey, number> = {
-  laptop: 0.03,
-  ask: 0.045,
-  mate: 0.14,
-  thermos: 0.31,
-  badge: 0.03,
-  notebook: 0.04,
-  phone: 0.03,
-  sheet: 0.02,
-  books: 0.12,
-  photos: 0.02,
-  board: 0.03,
+export const BOARD_TILES: Record<DeskVariant, { columns: number; rows: number }> = {
+  wide: { columns: 17, rows: 5 },
+  tall: { columns: 11, rows: 10 },
 };
 
 export interface Pose {
@@ -98,52 +98,58 @@ export interface Pose {
   target: THREE.Vector3;
 }
 
-const FOV = { wide: 26, tall: 44 } as const;
-
-export function fovFor(variant: DeskVariant) {
-  return FOV[variant];
+export interface DeskFrame {
+  pose: Pose;
+  stretch: number;
 }
 
-function fit(width: number, height: number, fov: number, aspect: number) {
-  const half = Math.tan(THREE.MathUtils.degToRad(fov) / 2);
-  return Math.max(height / (2 * half), width / (2 * half * aspect));
+const SHORT = 480;
+const NARROW = 352;
+
+function insetsFor(variant: DeskVariant, width: number, height: number) {
+  if (variant === 'tall') return { top: 81, bottom: width < NARROW ? 156 : 104 };
+  if (height < SHORT) return { top: 56, bottom: 102 };
+  return height < 760 ? { top: 92, bottom: 122 } : { top: 121, bottom: 156 };
 }
 
-export function placementOf(variant: DeskVariant, key: PropKey) {
-  const [x, z, turn] = LAYOUTS[variant].objects[key];
-  return { position: new THREE.Vector3(x, PAD_HEIGHT, z), turn };
+export function deskFrame(variant: DeskVariant, width: number, height: number): DeskFrame {
+  const { design, depth, tilt, stretch } = LAYOUTS[variant];
+  const limit = height < SHORT ? 1.5 : stretch;
+  const insets = insetsFor(variant, width, height);
+  const free = Math.max(height - insets.top - insets.bottom, 1);
+  const scale = Math.min(width / design.width, free / (design.bottom - design.top));
+  const unit = depth / (design.height * scale);
+  const middle = (design.top + design.bottom - design.height) / 2;
+  const shift = insets.top + free / 2 - height / 2 - middle * scale;
+  const target = new THREE.Vector3(0, 0, -shift * unit);
+  const direction = new THREE.Vector3(0, 1, tilt).normalize();
+  const distance = (height * unit) / (2 * HALF_FOV);
+  return {
+    pose: { target, position: target.clone().addScaledVector(direction, distance) },
+    stretch: THREE.MathUtils.clamp(width / (design.width * scale), 1, limit),
+  };
 }
 
-export function focusPoseFor(point: THREE.Vector3, variant: DeskVariant, aspect: number): Pose {
-  const fov = FOV[variant];
-  const target = new THREE.Vector3(point.x, PAD_HEIGHT + 0.01, point.z);
+function fit(width: number, height: number, aspect: number) {
+  return Math.max(height / (2 * HALF_FOV), width / (2 * HALF_FOV * aspect));
+}
+
+export function focusPose(point: THREE.Vector3, aspect: number): Pose {
+  const target = new THREE.Vector3(point.x, 0.0135, point.z);
   const direction = new THREE.Vector3(0, 1, 0.22).normalize();
-  const distance = fit(0.3, 0.22, fov, aspect);
-  return { target, position: target.clone().addScaledVector(direction, distance) };
+  return {
+    target,
+    position: target.clone().addScaledVector(direction, fit(0.3, 0.22, aspect)),
+  };
 }
 
-export function poseFor(view: DeskView, variant: DeskVariant, aspect: number): Pose {
-  const layout = LAYOUTS[variant];
-  const fov = FOV[variant];
-  const laptop = placementOf(variant, 'laptop').position;
-
-  if (view === 'top') {
-    const target = new THREE.Vector3(layout.frame.x, 0.01, layout.frame.z);
-    const distance = fit(layout.frame.width, layout.frame.depth, fov, aspect);
-    const direction = new THREE.Vector3(0, 1, 0.05).normalize();
-    return { target, position: target.clone().addScaledVector(direction, distance) };
-  }
-
-  if (view === 'screen') {
-    const { center, normal, up } = screenPose(laptop);
-    const distance = fit(SCREEN_SIZE.width / 0.86, SCREEN_SIZE.height / 0.8, fov, aspect);
-    const visible = 2 * distance * Math.tan(THREE.MathUtils.degToRad(fov) / 2);
-    const target = center.clone().addScaledVector(up, -SCREEN_RAISE * visible);
-    return { target, position: target.clone().addScaledVector(normal, distance) };
-  }
-
-  const target = new THREE.Vector3(layout.frame.x, 0.02, layout.frame.z);
-  const direction = new THREE.Vector3(0, 1, 0.29).normalize();
-  const distance = fit(layout.frame.width, layout.frame.depth * 0.97, fov, aspect);
-  return { target, position: target.clone().addScaledVector(direction, distance) };
+export function laptopPose(laptop: THREE.Vector3, scale: number, aspect: number): Pose {
+  const { center, normal, up } = screenPose(laptop, scale);
+  const distance = fit(
+    (SCREEN_SIZE.width * scale) / 0.86,
+    (SCREEN_SIZE.height * scale) / 0.8,
+    aspect,
+  );
+  const target = center.clone().addScaledVector(up, -SCREEN_RAISE * 2 * distance * HALF_FOV);
+  return { target, position: target.clone().addScaledVector(normal, distance) };
 }

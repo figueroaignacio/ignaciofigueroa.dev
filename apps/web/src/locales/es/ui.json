@@ -29,9 +29,6 @@
     "contact": "contacto"
   },
   "desk": {
-    "open": "apretá para abrir",
-    "openHint": "o click en la laptop para abrir",
-    "objectsHint": "cada objeto abre una sección · tab para recorrerlos",
     "closeLaptop": "cerrar la laptop",
     "close": "Cerrar",
     "loading": "cargando el escritorio",
@@ -59,7 +56,56 @@
     "showApps": "Mostrar aplicaciones",
     "noResults": "Nada con ese nombre",
     "dash": "Dash",
-    "links": "Enlaces"
+    "links": "Enlaces",
+    "labels": {
+      "laptop": {
+        "name": "Proyectos",
+        "hint": "NachUI, Nacho Assistant y más"
+      },
+      "notebook": {
+        "name": "Educación",
+        "hint": "UTN, programación"
+      },
+      "board": {
+        "name": "Contribuciones",
+        "hint": "hispanolang, react-dojo"
+      },
+      "mate": {
+        "name": "Sobre mí",
+        "hint": "AI product engineer"
+      },
+      "books": {
+        "name": "Stack",
+        "hint": "5 áreas"
+      },
+      "badge": {
+        "name": "Experiencia",
+        "hint": "Reclee, desde jul 2026"
+      },
+      "photos": {
+        "name": "Testimonios",
+        "hint": "Lo que dicen"
+      },
+      "ask": {
+        "name": "Ask",
+        "hint": "Preguntale al asistente"
+      },
+      "phone": {
+        "name": "Contacto",
+        "hint": "Escribime"
+      },
+      "sheet": {
+        "name": "CV",
+        "hint": "Una página, sin relleno"
+      }
+    },
+    "volumes": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "ai": "IA",
+      "testing": "Testing",
+      "others": "Infra"
+    }
   },
   "dock": {
     "sections": "Secciones",

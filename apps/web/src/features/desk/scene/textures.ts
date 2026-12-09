@@ -56,45 +56,6 @@ function tiled(texture: THREE.CanvasTexture, x: number, y: number) {
   return texture;
 }
 
-export function woodTexture() {
-  const texture = paint(1024, 1024, (g, w, h) => {
-    const rand = prng(11);
-    g.fillStyle = '#3f2c1f';
-    g.fillRect(0, 0, w, h);
-    const planks = 8;
-    const plank = h / planks;
-    for (let i = 0; i < planks; i++) {
-      g.fillStyle = `rgba(${rand() > 0.5 ? '255,214,170' : '20,10,4'},${0.03 + rand() * 0.07})`;
-      g.fillRect(0, i * plank, w, plank);
-    }
-    for (let i = 0; i < 1700; i++) {
-      const y = rand() * h;
-      const light = rand() > 0.58;
-      g.strokeStyle = light
-        ? `rgba(196,150,108,${0.02 + rand() * 0.05})`
-        : `rgba(26,14,6,${0.05 + rand() * 0.13})`;
-      g.lineWidth = 0.5 + rand() * 2.6;
-      const amplitude = rand() * 6;
-      const phase = rand() * Math.PI * 2;
-      const frequency = 1 + Math.floor(rand() * 3);
-      g.beginPath();
-      for (let x = 0; x <= w; x += 32) {
-        const yy = y + Math.sin((x / w) * Math.PI * 2 * frequency + phase) * amplitude;
-        if (x === 0) g.moveTo(x, yy);
-        else g.lineTo(x, yy);
-      }
-      g.stroke();
-    }
-    for (let i = 0; i < planks; i++) {
-      g.fillStyle = 'rgba(12,6,2,0.55)';
-      g.fillRect(0, i * plank, w, 2.5);
-      g.fillStyle = 'rgba(255,226,190,0.08)';
-      g.fillRect(0, i * plank + 2.5, w, 1.5);
-    }
-  });
-  return tiled(texture, 3, 2);
-}
-
 export function fabricTexture() {
   const texture = paint(256, 256, (g, w, h) => {
     const rand = prng(4);
@@ -108,7 +69,17 @@ export function fabricTexture() {
     }
     g.putImageData(data, 0, 0);
   });
-  return tiled(texture, 14, 8);
+  return tiled(texture, 10, 10);
+}
+
+export function stitchTexture() {
+  const texture = paint(32, 32, (g, w, h) => {
+    g.fillStyle = '#26262a';
+    g.fillRect(0, 0, w, h);
+    g.fillStyle = '#4c4c52';
+    g.fillRect(0, 3, 11, 26);
+  });
+  return tiled(texture, 1, 1);
 }
 
 export function yerbaTexture(dry: boolean) {
@@ -271,44 +242,6 @@ export function logoStickerTexture(url: string, background: string, onChange: ()
   return texture;
 }
 
-interface TagOptions {
-  background: string;
-  color: string;
-  radius: number;
-  width: number;
-  height: number;
-  size: number;
-  pointer?: boolean;
-}
-
-export function tagTexture(text: string, fonts: SceneFonts, options: TagOptions) {
-  return paint(options.width, options.height, (g, w, h) => {
-    g.fillStyle = options.background;
-    g.beginPath();
-    g.roundRect(2, 2, w - 4, h - 4, options.radius);
-    g.fill();
-    g.fillStyle = options.color;
-    g.textBaseline = 'middle';
-    g.font = `500 ${options.size}px ${fonts.mono}`;
-    const textWidth = g.measureText(text).width;
-    const iconWidth = options.pointer ? options.size * 1.2 : 0;
-    let x = (w - textWidth - iconWidth) / 2;
-    if (options.pointer) {
-      const s = options.size * 0.9;
-      const y = h / 2 - s / 2;
-      g.beginPath();
-      g.moveTo(x, y);
-      g.lineTo(x + s * 0.82, y + s * 0.47);
-      g.lineTo(x + s * 0.47, y + s * 0.59);
-      g.lineTo(x + s * 0.35, y + s * 0.94);
-      g.closePath();
-      g.fill();
-      x += iconWidth;
-    }
-    g.fillText(text, x, h / 2 + 2);
-  });
-}
-
 export function keycapTexture(fonts: SceneFonts) {
   return paint(256, 256, (g, w, h) => {
     g.fillStyle = '#08222f';
@@ -383,7 +316,7 @@ export function badgeTexture(
       g.fillStyle = '#3d3d3d';
       g.font = `400 32px ${fonts.sans}`;
       g.fillText(strings.role, 44, 434);
-      g.fillStyle = INK;
+      g.fillStyle = '#3d3d43';
       g.fillRect(0, h - 92, w, 92);
       g.fillStyle = '#f5f5f4';
       g.font = `400 28px ${fonts.mono}`;
