@@ -236,6 +236,176 @@
     }
   }
 
+  .dark {
+    --bot-hair: #5e3826;
+  }
+
+  .assistant-bot {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    overflow: visible;
+  }
+
+  .bot-spot {
+    position: absolute;
+    inset-inline-end: max(1.25rem, calc((100% - 40rem) / 4 - 4rem));
+    inset-block-end: 0;
+    inline-size: var(--bot);
+    pointer-events: none;
+    --bot: 3.5rem;
+  }
+
+  .bot-break .assistant-bot {
+    margin-block-end: calc(var(--bot) / -16);
+  }
+
+  .hero-bot {
+    inset-inline-end: clamp(1.25rem, 5vw, 4.5rem);
+    inset-block-end: var(--dock-space);
+  }
+
+  .hero-bot .assistant-avatar {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    --assistant-cue: 700ms;
+  }
+
+  .bot-thermos {
+    position: absolute;
+    inset-inline-end: calc(100% + 0.25rem);
+    inset-block-end: 0;
+    inline-size: calc(var(--bot) * 10 / 32);
+  }
+
+  .bot-ledge {
+    --bot: 5rem;
+
+    block-size: calc(var(--bot) * 15 / 32);
+    overflow: clip;
+    overflow-clip-margin: 0;
+    inline-size: calc(var(--bot) * 34 / 32);
+    padding-inline: calc(var(--bot) / 32);
+  }
+
+  .bot-haul {
+    position: absolute;
+    inset-inline: max(1.25rem, 6%);
+    inset-block-end: 0;
+    block-size: var(--bot);
+    container-type: inline-size;
+    pointer-events: none;
+    --bot: 3.5rem;
+  }
+
+  .bot-crates {
+    position: absolute;
+    inset-block-end: 0;
+    display: flex;
+    flex-wrap: wrap-reverse;
+    justify-content: center;
+    inline-size: var(--bot);
+  }
+
+  .bot-crates-end {
+    inset-inline-end: 0;
+  }
+
+  .bot-crates > span {
+    inline-size: calc(var(--bot) / 2);
+    block-size: calc(var(--bot) * 3 / 8);
+    border: 2px solid #2c1810;
+    background: var(--brand);
+  }
+
+  .bot-hauler {
+    position: absolute;
+    inset-inline-start: calc(var(--bot) + 0.5rem);
+    inset-block-end: calc(var(--bot) / -16);
+    inline-size: var(--bot);
+    --haul: 22s;
+  }
+
+  .bot-hauler > :nth-child(2) {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+
+  .bot-on-button {
+    position: absolute;
+    inset-inline-end: 1.125rem;
+    inset-block-end: calc(100% - var(--bot) * 6 / 32);
+    inline-size: var(--bot);
+    pointer-events: none;
+    --bot: 3.5rem;
+  }
+
+  html:not([data-desk]) .bot-floor {
+    padding-block-end: 2.5rem;
+  }
+
+  html:not([data-desk]) .bot-floor-haul {
+    padding-block-end: 4rem;
+  }
+
+  html[data-desk] :is(.bot-spot, .bot-haul) {
+    display: none;
+  }
+
+  @media (min-width: 40rem) {
+    .hero-bot {
+      inset-block-end: 0;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .bot-spot {
+      --bot: 5rem;
+    }
+
+    .bot-ledge {
+      --bot: 6.5rem;
+    }
+
+    html:not([data-desk]) .bot-floor:not(.bot-floor-haul) {
+      padding-block-end: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .bot-mate {
+      animation: bot-sip 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    .assistant-bot[data-pose='mate'] .assistant-eye {
+      animation: bot-sip-eye 6s infinite;
+    }
+
+    .bot-ledge .assistant-bot {
+      animation: bot-peek 9s cubic-bezier(0.3, 0, 0.1, 1) infinite;
+    }
+
+    .bot-hauler {
+      animation:
+        bot-haul var(--haul) linear infinite,
+        bot-turn var(--haul) steps(1, end) infinite;
+    }
+
+    .bot-hauler .bot-gait {
+      animation: gait-bob 480ms steps(1, end) infinite;
+    }
+
+    .bot-hauler > :first-child {
+      animation: bot-shift var(--haul) steps(1, end) infinite;
+    }
+
+    .bot-hauler > :nth-child(2) {
+      animation: bot-shift var(--haul) steps(1, end) calc(var(--haul) / -2) infinite;
+    }
+  }
+
   .rail-bot:focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 4px;
@@ -540,6 +710,75 @@
   95%,
   100% {
     translate: 0 0;
+  }
+}
+
+@keyframes bot-sip {
+  0%,
+  45%,
+  90%,
+  100% {
+    translate: 0 0;
+  }
+  55%,
+  80% {
+    translate: 0 -3px;
+  }
+}
+
+@keyframes bot-sip-eye {
+  0%,
+  50%,
+  84%,
+  100% {
+    transform: scaleY(1);
+  }
+  55%,
+  80% {
+    transform: scaleY(0.2);
+  }
+}
+
+@keyframes bot-peek {
+  0%,
+  12%,
+  92%,
+  100% {
+    translate: 0 50%;
+  }
+  24%,
+  80% {
+    translate: 0 0;
+  }
+}
+
+@keyframes bot-haul {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: calc(100cqi - var(--bot) * 3 - 1rem) 0;
+  }
+}
+
+@keyframes bot-turn {
+  0% {
+    --gaze-x: 1;
+  }
+  50%,
+  100% {
+    --gaze-x: -1;
+  }
+}
+
+@keyframes bot-shift {
+  0% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
   }
 }
 

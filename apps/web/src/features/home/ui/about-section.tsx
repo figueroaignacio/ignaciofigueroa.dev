@@ -1,3 +1,4 @@
+import { MateBot } from '@/features/assistant/ui/assistant-scenes';
 import { Section } from '@/shared/components/ui/section';
 import { getLocale, getTranslations } from 'next-intl/server';
 import Image from 'next/image';
@@ -37,7 +38,13 @@ export async function AboutSection() {
   ];
 
   return (
-    <Section id="about" title={tSection('title')} tone="brand">
+    <Section
+      id="about"
+      title={tSection('title')}
+      tone="brand"
+      className="bot-floor"
+      accessory={<MateBot />}
+    >
       <div className="flex flex-col gap-10" data-reveal>
         <header className="flex items-center gap-4 sm:gap-5">
           <Image

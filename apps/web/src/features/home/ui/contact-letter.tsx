@@ -1,5 +1,6 @@
 'use client';
 
+import { AssistantBot } from '@/features/assistant/ui/assistant-bot';
 import { AssistantStroll } from '@/features/assistant/ui/assistant-stroll';
 import { AlertCircleIcon, MailIcon } from '@/shared/components/icons';
 import { buttonVariants } from '@/shared/components/ui/button-variants';
@@ -32,6 +33,7 @@ function Letter({ onReset }: { onReset: () => void }) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const isPending = status === 'sending';
   const sent = status === 'sent';
+  const written = Boolean(name || email || message);
 
   useEffect(() => {
     const stage = document.getElementById('contact');
@@ -161,15 +163,18 @@ function Letter({ onReset }: { onReset: () => void }) {
         </Callout>
       )}
 
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-        <button
-          type="submit"
-          disabled={isPending}
-          className="inline-flex min-h-14 cursor-pointer items-center gap-3 rounded-full bg-foreground px-7 text-[17px] font-semibold text-background inset-shadow-xs transition-[translate,opacity] active:translate-y-px disabled:opacity-60"
-        >
-          {isPending ? t('sending') : status === 'failed' ? tForm('failed.retry') : t('submit')}
-          <span aria-hidden="true" className="size-2.5 bg-brand" />
-        </button>
+      <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <div className="relative">
+          <button
+            type="submit"
+            disabled={isPending}
+            className="inline-flex min-h-14 cursor-pointer items-center gap-3 rounded-full bg-foreground px-7 text-[17px] font-semibold text-background inset-shadow-xs transition-[translate,opacity] active:translate-y-px disabled:opacity-60"
+          >
+            {isPending ? t('sending') : status === 'failed' ? tForm('failed.retry') : t('submit')}
+            <span aria-hidden="true" className="size-2.5 bg-brand" />
+          </button>
+          <AssistantBot pose="sit" reading={written} className="bot-on-button" />
+        </div>
         {status === 'failed' && (
           <a
             href={`mailto:${CONTACT}?body=${encodeURIComponent(message)}`}

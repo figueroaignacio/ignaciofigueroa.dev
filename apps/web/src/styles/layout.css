@@ -42,6 +42,7 @@
   }
 
   .hero-island {
+    position: relative;
     margin: 0.625rem calc(0.625rem - var(--frame-pad)) 0.75rem;
     padding-inline: var(--frame-pad);
     border-radius: var(--radius-xl);
@@ -50,6 +51,7 @@
   }
 
   .section-island {
+    position: relative;
     margin-inline: max(calc(0.625rem - var(--frame-pad)), calc((100% - 56rem) / 2));
     padding-inline: var(--frame-pad);
     border-radius: var(--radius-xl);

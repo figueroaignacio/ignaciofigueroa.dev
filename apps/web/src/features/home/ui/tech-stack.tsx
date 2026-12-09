@@ -1,3 +1,4 @@
+import { CrateBot } from '@/features/assistant/ui/assistant-scenes';
 import { Icon, type IconName } from '@/shared/components/tech-icons/index';
 import { Section } from '@/shared/components/ui/section';
 import { cn } from '@/shared/lib/cn';
@@ -124,7 +125,12 @@ export function TechStack() {
   const t = useTranslations('sections');
 
   return (
-    <Section id="stack" title={t('stack.title')}>
+    <Section
+      id="stack"
+      title={t('stack.title')}
+      className="bot-floor bot-floor-haul"
+      accessory={<CrateBot />}
+    >
       <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-8 sm:gap-y-10" data-reveal>
         {STACK.map((group) => (
           <div key={group.key} className="flex flex-col gap-2.5 sm:gap-3">

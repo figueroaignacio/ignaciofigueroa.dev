@@ -1,3 +1,4 @@
+import { HeroBot } from '@/features/assistant/ui/assistant-scenes';
 import { DeskEnterLink } from '@/features/desk/ui/desk-enter-link';
 import { FileIcon, HigoIcon } from '@/shared/components/icons';
 import { ScrambleText } from '@/shared/components/scramble-text';
@@ -87,6 +88,7 @@ export async function HomeHero() {
 
         <HeroCredits />
       </header>
+      <HeroBot />
     </div>
   );
 }
