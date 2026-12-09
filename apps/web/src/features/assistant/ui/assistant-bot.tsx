@@ -2,7 +2,7 @@ import clsx from 'clsx';
 import { AssistantFace } from './assistant-face';
 import { AssistantLegs } from './assistant-legs';
 
-export type AssistantPose = 'walk' | 'sit' | 'mate' | 'carry' | 'peek';
+export type AssistantPose = 'sit' | 'mate' | 'peek';
 
 type AssistantBotProps = {
   pose: AssistantPose;
@@ -28,25 +28,6 @@ function Mate() {
       <path fill="#5B3A24" d="M13 21h7v4h-1v1h-5v-1h-1Z" />
       <path fill="#8A5C3B" d="M14 22h1v2h-1Z" />
       <path fill="#E8845A" d="M11 22h2v3h-2ZM20 22h2v3h-2Z" />
-    </g>
-  );
-}
-
-function Crate() {
-  return (
-    <g>
-      <path fill="#2C1810" d="M8 -11h16v12H8Z" />
-      <path fill="var(--brand)" d="M9 -10h14v10H9Z" />
-      <path fill="#2C1810" fillOpacity="0.25" d="M15 -10h2v10h-2Z" />
-    </g>
-  );
-}
-
-function RaisedArms() {
-  return (
-    <g>
-      <path fill="#EFE4CF" d="M4 6h2v17H4ZM26 6h2v17h-2Z" />
-      <path fill="#E8845A" d="M5 1h3v5H4V2h1ZM24 1h3v1h1v4h-4Z" />
     </g>
   );
 }
@@ -77,18 +58,15 @@ export function AssistantBot({
       data-expression={reading ? 'reading' : undefined}
       className={clsx('assistant-avatar assistant-bot', className)}
     >
-      <g className="bot-gait">
-        {pose === 'carry' && <Crate />}
+      <g>
         <g className="assistant-breathe">
           <g transform="translate(4 0)">
             <AssistantFace />
           </g>
         </g>
-        {(pose === 'walk' || pose === 'carry') && <AssistantLegs dangle={false} />}
         {pose === 'sit' && <AssistantLegs walk={false} />}
         {pose === 'mate' && <StandingLegs />}
         {pose === 'mate' && <Mate />}
-        {pose === 'carry' && <RaisedArms />}
         {pose === 'peek' && <GrippingHands />}
       </g>
     </svg>

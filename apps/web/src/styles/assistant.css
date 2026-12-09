@@ -289,50 +289,6 @@
     padding-inline: calc(var(--bot) / 32);
   }
 
-  .bot-haul {
-    position: absolute;
-    inset-inline: max(1.25rem, 6%);
-    inset-block-end: 0;
-    block-size: var(--bot);
-    container-type: inline-size;
-    pointer-events: none;
-    --bot: 3.5rem;
-  }
-
-  .bot-crates {
-    position: absolute;
-    inset-block-end: 0;
-    display: flex;
-    flex-wrap: wrap-reverse;
-    justify-content: center;
-    inline-size: var(--bot);
-  }
-
-  .bot-crates-end {
-    inset-inline-end: 0;
-  }
-
-  .bot-crates > span {
-    inline-size: calc(var(--bot) / 2);
-    block-size: calc(var(--bot) * 3 / 8);
-    border: 2px solid #2c1810;
-    background: var(--brand);
-  }
-
-  .bot-hauler {
-    position: absolute;
-    inset-inline-start: calc(var(--bot) + 0.5rem);
-    inset-block-end: calc(var(--bot) / -16);
-    inline-size: var(--bot);
-    --haul: 22s;
-  }
-
-  .bot-hauler > :nth-child(2) {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-  }
-
   .bot-on-button {
     position: absolute;
     inset-inline-end: 1.125rem;
@@ -346,11 +302,7 @@
     padding-block-end: 2.5rem;
   }
 
-  html:not([data-desk]) .bot-floor-haul {
-    padding-block-end: 4rem;
-  }
-
-  html[data-desk] :is(.bot-spot, .bot-haul) {
+  html[data-desk] .bot-spot {
     display: none;
   }
 
@@ -369,7 +321,7 @@
       --bot: 6.5rem;
     }
 
-    html:not([data-desk]) .bot-floor:not(.bot-floor-haul) {
+    html:not([data-desk]) .bot-floor {
       padding-block-end: 0;
     }
   }
@@ -385,24 +337,6 @@
 
     .bot-ledge .assistant-bot {
       animation: bot-peek 9s cubic-bezier(0.3, 0, 0.1, 1) infinite;
-    }
-
-    .bot-hauler {
-      animation:
-        bot-haul var(--haul) linear infinite,
-        bot-turn var(--haul) steps(1, end) infinite;
-    }
-
-    .bot-hauler .bot-gait {
-      animation: gait-bob 480ms steps(1, end) infinite;
-    }
-
-    .bot-hauler > :first-child {
-      animation: bot-shift var(--haul) steps(1, end) infinite;
-    }
-
-    .bot-hauler > :nth-child(2) {
-      animation: bot-shift var(--haul) steps(1, end) calc(var(--haul) / -2) infinite;
     }
   }
 
@@ -749,36 +683,6 @@
   24%,
   80% {
     translate: 0 0;
-  }
-}
-
-@keyframes bot-haul {
-  0%,
-  100% {
-    translate: 0 0;
-  }
-  50% {
-    translate: calc(100cqi - var(--bot) * 3 - 1rem) 0;
-  }
-}
-
-@keyframes bot-turn {
-  0% {
-    --gaze-x: 1;
-  }
-  50%,
-  100% {
-    --gaze-x: -1;
-  }
-}
-
-@keyframes bot-shift {
-  0% {
-    opacity: 1;
-  }
-  50%,
-  100% {
-    opacity: 0;
   }
 }
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { STACK } from '@/features/home/ui/tech-stack';
+import { STACK } from '@/features/home/lib/stack';
 import { HigoSplit } from '@/shared/components/higo-split';
 import { useTheme } from 'nach-themes';
 import { useTranslations } from 'next-intl';

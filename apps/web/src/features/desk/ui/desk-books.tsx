@@ -1,6 +1,6 @@
 'use client';
 
-import { STACK } from '@/features/home/ui/tech-stack';
+import { STACK } from '@/features/home/lib/stack';
 import { ArrowLeftIcon } from '@/shared/components/icons';
 import { useTranslations } from 'next-intl';
 import { deskStore } from '../lib/desk-store';

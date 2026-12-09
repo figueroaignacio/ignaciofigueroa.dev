@@ -22,22 +22,10 @@ export function MateBot() {
   );
 }
 
-export function CrateBot() {
+export function KeyboardBot() {
   return (
-    <div className="bot-haul" aria-hidden="true">
-      <div className="bot-crates">
-        <span />
-        <span />
-      </div>
-      <div className="bot-hauler">
-        <AssistantBot pose="carry" gaze />
-        <AssistantBot pose="walk" gaze />
-      </div>
-      <div className="bot-crates bot-crates-end">
-        <span />
-        <span />
-        <span />
-      </div>
+    <div className="bot-on-button" aria-hidden="true">
+      <AssistantBot pose="sit" gaze />
     </div>
   );
 }

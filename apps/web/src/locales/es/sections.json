@@ -63,6 +63,16 @@
       "ai": "IA",
       "testing": "Testing y calidad",
       "others": "Infra y herramientas"
+    },
+    "all": "Todas",
+    "daily": "todos los días",
+    "filter": "Filtrar por área",
+    "short": {
+      "frontend": "Front",
+      "backend": "Back",
+      "ai": "IA",
+      "testing": "Testing",
+      "others": "Infra"
     }
   },
   "experience": {

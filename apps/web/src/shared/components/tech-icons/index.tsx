@@ -1,3 +1,4 @@
+import { AiSdkIcon } from './ai-sdk-icon';
 import { AnthropicIcon } from './anthropic-icon';
 import { ClaudeCodeIcon } from './claude-code-icon';
 import { CSSIcon } from './css-icon';
@@ -67,6 +68,7 @@ const iconComponents = {
   googleAntigravity: GoogleAntigravityIcon,
   google: GoogleIcon,
   vercel: VercelIcon,
+  aiSdk: AiSdkIcon,
   gemini: GeminiIcon,
   groq: GroqAiIcon,
   git: GitIcon,
@@ -132,6 +134,7 @@ export function Icon({ name, width = 20, height = 20, className }: IconProps) {
 }
 
 export {
+  AiSdkIcon,
   AnthropicIcon,
   ClaudeCodeIcon,
   CSSIcon,
