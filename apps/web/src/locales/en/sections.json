@@ -1,7 +1,7 @@
 {
   "home": {
     "name": "Ignacio Figueroa",
-    "title": "Frontend Engineer",
+    "title": "AI Product Engineer",
     "status": {
       "workingUrl": "https://reclee.com",
       "madeThat": "I made that landing",
@@ -14,12 +14,12 @@
       "resume": "Resume",
       "askLong": "Ask the assistant"
     },
-    "lead": "Frontend engineer in Buenos Aires. I build the part of the product people touch."
+    "lead": "AI product engineer in Buenos Aires. I build the part of the product people touch."
   },
   "aboutMe": {
     "title": "About Me",
     "content": {
-      "bio": "I'm a frontend engineer in Buenos Aires. Since July 2026 I've been at Reclee, a B2B SaaS: the AI-native ATS, CRM and sourcing tool for recruiting agencies, where I own the frontend, the design system and the product experience. I built the design system on shadcn/ui and ReUI, laid out the app mobile-first and organized the code by feature so business logic stays out of the UI. Every feature starts from a written spec, and I work close to sales and marketing: the landing at reclee.com, the launch videos and the demos are mine too. Before that I spent a year at Pawtrics Software as a software engineer on a B2B SaaS for managing veterinary clinics, with appointments, CRM and sales, built on Next.js, Supabase and PostgreSQL.",
+      "bio": "I'm an AI product engineer in Buenos Aires. Since July 2026 I've been at Reclee, a B2B SaaS: the AI-native ATS, CRM and sourcing tool for recruiting agencies, where I own the frontend, the design system and the product experience. I built the design system on shadcn/ui and ReUI, laid out the app mobile-first and organized the code by feature so business logic stays out of the UI. Every feature starts from a written spec, and I work close to sales and marketing: the landing at reclee.com, the launch videos and the demos are mine too. Before that I spent a year at Pawtrics Software as a software engineer on a B2B SaaS for managing veterinary clinics, with appointments, CRM and sales, built on Next.js, Supabase and PostgreSQL.",
       "details": "I build B2B products and work T-shaped: deep on frontend and design systems, with enough backend and infrastructure to ship the whole product. AI is part of how I work every day: at Reclee I run Claude Code agents and subagents in parallel to implement, review and test, and I build it into products too. This site runs on a NestJS CMS I wrote from scratch, with Postgres, an admin panel and an assistant on Gemini with vector search. What I enjoy most is building components: I maintain NachUI, an open source component system with its own CLI, registry and AI Elements for chat interfaces, from messages and streaming to tool calls. I study Programming at UTN and work on Fedora.",
       "photoLegend": "Ignacio Figueroa, known as Nacho",
       "lead": "I build B2B products and work T-shaped: deep on frontend and design systems, with enough backend and infrastructure to ship the whole product.",
@@ -28,7 +28,7 @@
     "facts": {
       "now": {
         "label": "now",
-        "value": "Frontend at Reclee, B2B SaaS for recruiting agencies"
+        "value": "AI Product Engineer at Reclee, B2B SaaS for recruiting agencies"
       },
       "before": {
         "label": "before",
@@ -309,11 +309,11 @@
     "items": [
       {
         "question": "Who is Ignacio Figueroa?",
-        "answer": "I'm Ignacio Figueroa, a frontend engineer from Buenos Aires, Argentina. Since July 2026 I've been at Reclee, a B2B SaaS: the AI-native ATS, CRM and sourcing tool for recruiting agencies, where I own the frontend, the design system and the product experience. Before that I spent a year at Pawtrics Software as a software engineer on a B2B SaaS for managing veterinary clinics. I'm also the author of NachUI, an open source component system."
+        "answer": "I'm Ignacio Figueroa, an AI product engineer from Buenos Aires, Argentina. Since July 2026 I've been at Reclee, a B2B SaaS: the AI-native ATS, CRM and sourcing tool for recruiting agencies, where I own the frontend, the design system and the product experience. Before that I spent a year at Pawtrics Software as a software engineer on a B2B SaaS for managing veterinary clinics. I'm also the author of NachUI, an open source component system."
       },
       {
         "question": "Is Ignacio Figueroa a frontend or a fullstack developer?",
-        "answer": "Frontend engineer, T-shaped. My depth is in React, Next.js and design systems, and I keep backend and infrastructure current enough to ship a product end to end: this site runs on a NestJS API and PostgreSQL that I wrote myself, deployed on Vercel and Supabase."
+        "answer": "AI product engineer, T-shaped. My depth is in React, Next.js and design systems, I build AI into products, and I keep backend and infrastructure current enough to ship a product end to end: this site runs on a NestJS API and PostgreSQL that I wrote myself, deployed on Vercel and Supabase."
       },
       {
         "question": "What does Ignacio Figueroa do at Reclee?",

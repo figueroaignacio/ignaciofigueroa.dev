@@ -41,7 +41,7 @@ export function DeskFolder({ path }: { path: string }) {
                 {tHome('name')}
                 <i />
               </span>
-              <span className="text-[0.8125rem] text-[#4a4a4a]">Frontend Product Engineer</span>
+              <span className="text-[0.8125rem] text-[#4a4a4a]">{tHome('title')}</span>
               <span className="font-code mt-auto text-[0.6875rem] leading-relaxed text-[#3d3d3d]">
                 contact@ignaciofigueroa.dev
                 <br />

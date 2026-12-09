@@ -52,13 +52,15 @@ export const viewport: Viewport = {
 
 const baseMetadata: Metadata = {
   title: {
-    default: 'Ignacio Figueroa · Frontend Engineer',
+    default: 'Ignacio Figueroa · AI Product Engineer',
     template: '%s · Ignacio Figueroa',
   },
   description:
-    'Ignacio Figueroa is a frontend engineer in Buenos Aires, Argentina, working at Reclee, a B2B recruiting SaaS. He builds design systems with React and Next.js, writes his own backends in NestJS and maintains NachUI, an open source component system.',
+    'Ignacio Figueroa is an AI product engineer in Buenos Aires, Argentina, working at Reclee, a B2B recruiting SaaS. He builds design systems with React and Next.js, writes his own backends in NestJS and maintains NachUI, an open source component system.',
   applicationName: 'Ignacio Figueroa',
   keywords: [
+    'AI Product Engineer',
+    'Product Engineer',
     'Frontend Engineer',
     'Ignacio Figueroa',
     'React',
@@ -95,9 +97,9 @@ const baseMetadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Ignacio Figueroa · Frontend Engineer',
+    title: 'Ignacio Figueroa · AI Product Engineer',
     description:
-      'Frontend engineer in Buenos Aires, Argentina. Design systems at Reclee and author of NachUI, an open source component system.',
+      'AI product engineer in Buenos Aires, Argentina. Design systems at Reclee and author of NachUI, an open source component system.',
     creator: '@nachofiguer_oa',
   },
   robots: {
@@ -129,7 +131,7 @@ export async function generateMetadata({
     metadataBase: new URL(BASE_URL),
     twitter: {
       ...baseMetadata.twitter,
-      images: twitterImages(locale, 'Ignacio Figueroa · Frontend Engineer'),
+      images: twitterImages(locale, 'Ignacio Figueroa · AI Product Engineer'),
     },
     alternates: {
       canonical: `/${locale}`,
@@ -140,16 +142,16 @@ export async function generateMetadata({
       },
     },
     openGraph: {
-      title: 'Ignacio Figueroa · Frontend Engineer',
+      title: 'Ignacio Figueroa · AI Product Engineer',
       description: isEs
-        ? 'Ignacio Figueroa es frontend engineer en Buenos Aires, Argentina. Trabaja en Reclee, un SaaS B2B de reclutamiento, y es autor de NachUI, un sistema de componentes open source.'
-        : 'Ignacio Figueroa is a frontend engineer in Buenos Aires, Argentina. He works at Reclee, a B2B recruiting SaaS, and is the author of NachUI, an open source component system.',
+        ? 'Ignacio Figueroa es AI product engineer en Buenos Aires, Argentina. Trabaja en Reclee, un SaaS B2B de reclutamiento, y es autor de NachUI, un sistema de componentes open source.'
+        : 'Ignacio Figueroa is an AI product engineer in Buenos Aires, Argentina. He works at Reclee, a B2B recruiting SaaS, and is the author of NachUI, an open source component system.',
       type: 'website',
       locale: isEs ? 'es_AR' : 'en_US',
       alternateLocale: isEs ? ['en_US'] : ['es_AR'],
       siteName: 'Ignacio Figueroa',
       url: `${BASE_URL}/${locale}`,
-      images: ogImages(locale, 'Ignacio Figueroa · Frontend Engineer'),
+      images: ogImages(locale, 'Ignacio Figueroa · AI Product Engineer'),
     },
   };
 }

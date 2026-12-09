@@ -1,16 +1,16 @@
 {
   "home": {
-    "title": "Frontend Engineer in Buenos Aires",
-    "ogTitle": "Ignacio Figueroa · Frontend Engineer",
-    "description": "Ignacio Figueroa is a frontend engineer in Buenos Aires, Argentina, working at Reclee, a B2B recruiting SaaS. He builds design systems with React and Next.js, writes his own backends in NestJS and maintains NachUI, an open source component system.",
-    "keywords": "Frontend Engineer, Ignacio Figueroa, React, Next.js, TypeScript, Design Systems, NestJS, PostgreSQL, AI Integration, Vercel AI SDK, Gemini, NachUI, Component Library, Open Source, Buenos Aires, Argentina, Reclee",
-    "jobTitle": "Frontend Engineer"
+    "title": "AI Product Engineer in Buenos Aires",
+    "ogTitle": "Ignacio Figueroa · AI Product Engineer",
+    "description": "Ignacio Figueroa is an AI product engineer in Buenos Aires, Argentina, working at Reclee, a B2B recruiting SaaS. He builds design systems with React and Next.js, writes his own backends in NestJS and maintains NachUI, an open source component system.",
+    "keywords": "AI Product Engineer, Product Engineer, Frontend Engineer, Ignacio Figueroa, React, Next.js, TypeScript, Design Systems, NestJS, PostgreSQL, AI Integration, Vercel AI SDK, Gemini, NachUI, Component Library, Open Source, Buenos Aires, Argentina, Reclee",
+    "jobTitle": "AI Product Engineer"
   },
   "projects": {
     "title": "Projects",
     "ogTitle": "Projects by Ignacio Figueroa",
     "description": "Every project Ignacio Figueroa has shipped: NachUI, an open source component system with a CLI and a NestJS registry API; this portfolio, with its own NestJS CMS and a Gemini assistant with vector search; and Services AI Assistant. Source code and live demos for each one.",
-    "keywords": "Web Projects, Project Portfolio, React Projects, Open Source, NachUI, Design System, NestJS, AI Assistant, Gemini, Frontend Engineer",
+    "keywords": "Web Projects, Project Portfolio, React Projects, Open Source, NachUI, Design System, NestJS, AI Assistant, Gemini, AI Product Engineer",
     "heading": "Projects",
     "intro": "Everything I've shipped and kept running, newest work first. Each project links to its source code and, where there is one, a live demo."
   }

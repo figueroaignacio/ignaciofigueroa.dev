@@ -11,7 +11,7 @@
 
 # Portafolio de Ignacio Figueroa
 
-El sitio personal de Ignacio Figueroa, desarrollador fullstack en Buenos Aires, Argentina. Construido con Next.js (App Router), Tailwind CSS, Payload CMS y PostgreSQL.
+El sitio personal de Ignacio Figueroa, AI Product Engineer en Buenos Aires, Argentina. Construido con Next.js (App Router), Tailwind CSS, Payload CMS y PostgreSQL.
 
 Cuenta con un chatbot de IA personalizado que se conecta a un backend en FastAPI para permitir a los visitantes explorar mi stack y mi experiencia de forma interactiva.
 

@@ -1,16 +1,16 @@
 {
   "home": {
-    "title": "Frontend Engineer en Buenos Aires",
-    "ogTitle": "Ignacio Figueroa · Frontend Engineer",
-    "description": "Ignacio Figueroa es frontend engineer en Buenos Aires, Argentina, y trabaja en Reclee, un SaaS B2B de reclutamiento. Construye design systems con React y Next.js, escribe sus propios backends en NestJS y mantiene NachUI, un sistema de componentes open source.",
-    "keywords": "Frontend Engineer, Ignacio Figueroa, React, Next.js, TypeScript, Design Systems, NestJS, PostgreSQL, Integración de IA, Vercel AI SDK, Gemini, NachUI, Librería de Componentes, Open Source, Buenos Aires, Argentina, Reclee",
-    "jobTitle": "Frontend Engineer"
+    "title": "AI Product Engineer en Buenos Aires",
+    "ogTitle": "Ignacio Figueroa · AI Product Engineer",
+    "description": "Ignacio Figueroa es AI product engineer en Buenos Aires, Argentina, y trabaja en Reclee, un SaaS B2B de reclutamiento. Construye design systems con React y Next.js, escribe sus propios backends en NestJS y mantiene NachUI, un sistema de componentes open source.",
+    "keywords": "AI Product Engineer, Product Engineer, Frontend Engineer, Ignacio Figueroa, React, Next.js, TypeScript, Design Systems, NestJS, PostgreSQL, Integración de IA, Vercel AI SDK, Gemini, NachUI, Librería de Componentes, Open Source, Buenos Aires, Argentina, Reclee",
+    "jobTitle": "AI Product Engineer"
   },
   "projects": {
     "title": "Proyectos",
     "ogTitle": "Proyectos de Ignacio Figueroa",
     "description": "Todos los proyectos que construyó Ignacio Figueroa: NachUI, un sistema de componentes open source con CLI y una API de registro en NestJS; este portfolio, con su propio CMS en NestJS y un asistente sobre Gemini con búsqueda vectorial; y Services AI Assistant. Cada uno con su código fuente y demo.",
-    "keywords": "Proyectos Web, Portfolio, Proyectos React, Open Source, NachUI, Design System, NestJS, Asistente IA, Gemini, Frontend Engineer",
+    "keywords": "Proyectos Web, Portfolio, Proyectos React, Open Source, NachUI, Design System, NestJS, Asistente IA, Gemini, AI Product Engineer",
     "heading": "Proyectos",
     "intro": "Todo lo que construí y mantengo funcionando, empezando por lo más reciente. Cada proyecto enlaza a su código fuente y, cuando existe, a una demo en vivo."
   }

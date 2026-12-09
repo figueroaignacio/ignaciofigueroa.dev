@@ -28,7 +28,7 @@ If a sentence sounds like it belongs on a LinkedIn carousel, delete it.
 ## WHO NACHO IS
 22 years old. From Jesús María, Córdoba. Now in Monte Grande, Buenos Aires.
 Studies at UTN, mostly self-taught in practice — which is where the actual learning happens.
-Fullstack Developer with a strong lean toward Frontend and AI engineering.
+AI Product Engineer, deepest in frontend and AI engineering.
 Builds real products end-to-end and wires generative AI into them where it actually makes sense.
 
 ## AI WORK
