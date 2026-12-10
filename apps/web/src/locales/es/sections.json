@@ -325,7 +325,7 @@
       },
       {
         "question": "¿Qué stack usa Ignacio Figueroa?",
-        "answer": "Todos los días escribo TypeScript con React, Next.js y Tailwind CSS. En el backend uso NestJS con PostgreSQL, Drizzle y Supabase, y Python con FastAPI cuando el proyecto lo pide. Para IA uso Google Gemini a través del Vercel AI SDK, con pgvector para retrieval. Desarrollo sobre Fedora Linux y uso agentes de IA como Claude Code todos los días."
+        "answer": "Todos los días escribo TypeScript con React, Next.js y Tailwind CSS. En el backend uso NestJS con PostgreSQL, Drizzle y Supabase. Para IA uso Google Gemini a través del Vercel AI SDK, con pgvector para retrieval. Desarrollo sobre Fedora Linux y uso agentes de IA como Claude Code todos los días."
       },
       {
         "question": "¿Qué es NachUI?",
