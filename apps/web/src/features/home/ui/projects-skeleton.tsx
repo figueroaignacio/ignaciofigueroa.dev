@@ -1,19 +1,13 @@
-import { CardSkeleton } from './card-skeleton';
 import { SectionSkeleton } from './section-skeleton';
 import { Skeleton } from '@/shared/components/ui/skeleton';
 
 export function ProjectsSkeleton() {
   return (
-    <SectionSkeleton>
-      <div className="mb-6 flex gap-6 border-b border-rule pb-3">
-        <Skeleton className="h-3 w-14" />
-        <Skeleton className="h-3 w-14" />
-        <Skeleton className="h-3 w-8" />
-      </div>
-      <div className="space-y-4">
-        <CardSkeleton titleWidth="w-44" lines={1} chips={5} />
-        <CardSkeleton titleWidth="w-32" lines={1} chips={4} />
-        <CardSkeleton titleWidth="w-40" lines={1} chips={3} />
+    <SectionSkeleton className="board-island">
+      <Skeleton className="board-wide h-[30rem] rounded-[1.25rem] lg:h-[22.5rem]" />
+      <div className="board-wide mt-12 min-h-[24rem]">
+        <Skeleton className="h-12 w-60 max-w-full" />
+        <Skeleton className="mt-6 h-4 w-96 max-w-full" />
       </div>
     </SectionSkeleton>
   );

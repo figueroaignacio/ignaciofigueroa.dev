@@ -1,34 +1,22 @@
-import type { CategoryProjects } from '@/shared/lib/content-types';
-import { Link } from '@/i18n/navigation';
+import type { Project } from '@/shared/lib/content-types';
 import { Section } from '@/shared/components/ui/section';
-import { ProjectIndex } from '../ui/project-index';
+import { ProjectMap } from '../ui/project-map';
 import { ProjectsSkeleton } from '../ui/projects-skeleton';
 
 interface ProjectsWidgetProps {
   id: string;
   title?: string;
   viewAllLabel?: string;
-  data?: CategoryProjects[] | null;
+  projects?: Project[] | null;
 }
 
-export function ProjectsWidget({ id, title = '', viewAllLabel, data }: ProjectsWidgetProps) {
-  if (data === undefined) return <ProjectsSkeleton />;
-  if (data === null || data.every((category) => category.projects.length === 0)) return null;
+export function ProjectsWidget({ id, title = '', viewAllLabel, projects }: ProjectsWidgetProps) {
+  if (projects === undefined) return <ProjectsSkeleton />;
+  if (projects === null || projects.length === 0) return null;
 
   return (
-    <Section id={id} title={title}>
-      <ProjectIndex data={data} />
-      {viewAllLabel && (
-        <Link
-          href="/projects"
-          className="group mt-6 inline-flex min-h-11 items-center gap-2 text-[15px] font-medium transition-colors hover:text-brand-text"
-        >
-          {viewAllLabel}
-          <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">
-            →
-          </span>
-        </Link>
-      )}
+    <Section id={id} title={title} className="board-island projects-island">
+      <ProjectMap projects={projects} viewAllLabel={viewAllLabel} />
     </Section>
   );
 }

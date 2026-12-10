@@ -50,9 +50,34 @@
   "projects": {
     "title": "Projects",
     "viewAll": "All projects",
-    "empty": {
-      "title": "No projects yet",
-      "description": "Nothing published in this category for now."
+    "map": {
+      "label": "Map of projects and how they connect",
+      "kinds": {
+        "nachui": "Design system",
+        "registry": "API",
+        "cli": "Terminal",
+        "support": "AI agent",
+        "assistant": "AI agent",
+        "assistantApi": "API"
+      },
+      "links": {
+        "nachui": "The foundation. Its code goes to the Registry API, and the Nacho Assistant chat is built with its AI Elements.",
+        "registry": "Stores the NachUI code and serves it in two places: the CLI and the docs assistant.",
+        "cli": "Asks the Registry API for each component and copies the files into your project.",
+        "support": "Lives in the NachUI docs and reads the code of each component from the Registry API.",
+        "assistant": "Lives on this site. It looks for answers in its own API and uses the NachUI AI Elements.",
+        "assistantApi": "Finds the context Nacho Assistant needs to answer."
+      },
+      "you": {
+        "title": "Your project",
+        "hint": "The code stays in your repo"
+      },
+      "chat": {
+        "vector": "question  → vector",
+        "search": "vector    → pgvector",
+        "prompt": "context   → prompt",
+        "stream": "answer    → token by token"
+      }
     }
   },
   "stack": {
@@ -344,7 +369,7 @@
       },
       {
         "question": "What has Ignacio Figueroa built with AI?",
-        "answer": "The assistant on this site: a NestJS service on Google Gemini and the Vercel AI SDK that answers questions about my work with vector search over my own content, calls tools to show projects and experience, and can analyze a job description against my profile. I also built NachUI Support AI, a tool-calling agent that reads the real NachUI source code at query time, and Services AI Assistant, a Gemini agent that collects contact requests through function calling."
+        "answer": "The assistant on this site: a NestJS service on Google Gemini and the Vercel AI SDK that answers questions about my work with vector search over my own content, calls tools to show projects and experience, and can analyze a job description against my profile. I also built NachUI Support AI, a tool-calling agent that reads the real NachUI source code at query time."
       },
       {
         "question": "What did Ignacio Figueroa study?",

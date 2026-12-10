@@ -9,7 +9,7 @@
   "projects": {
     "title": "Projects",
     "ogTitle": "Projects by Ignacio Figueroa",
-    "description": "Every project Ignacio Figueroa has shipped: NachUI, an open source component system with a CLI and a NestJS registry API; this portfolio, with its own NestJS CMS and a Gemini assistant with vector search; and Services AI Assistant. Source code and live demos for each one.",
+    "description": "Every project Ignacio Figueroa has shipped: NachUI, an open source component system with a CLI and a NestJS registry API, and this portfolio, with its own NestJS CMS and a Gemini assistant with vector search. Source code and live demos for each one.",
     "keywords": "Web Projects, Project Portfolio, React Projects, Open Source, NachUI, Design System, NestJS, AI Assistant, Gemini, AI Product Engineer",
     "heading": "Projects",
     "intro": "Everything I've shipped and kept running, newest work first. Each project links to its source code and, where there is one, a live demo."

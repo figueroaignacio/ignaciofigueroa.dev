@@ -182,26 +182,6 @@
     }
   }
 
-  .project-row-body {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 450ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .project-row-body > div {
-    visibility: hidden;
-    transition: visibility 0s linear 450ms;
-  }
-
-  .project-row[data-active] .project-row-body {
-    grid-template-rows: 1fr;
-  }
-
-  .project-row[data-active] .project-row-body > div {
-    visibility: visible;
-    transition-delay: 0s;
-  }
-
   .reveal-cover {
     position: relative;
     z-index: 1;
