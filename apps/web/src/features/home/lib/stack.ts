@@ -17,8 +17,10 @@ export const STACK: { key: StackKey; core: Tech[]; rest: Tech[] }[] = [
       { name: 'shadcn/ui', icon: 'shadcn' },
       { name: 'Base UI', icon: 'baseUi' },
       { name: 'Motion', icon: 'motion' },
-      { name: 'TanStack Table', icon: 'tanstack' },
+      { name: 'TanStack', icon: 'tanstack' },
       { name: 'React Hook Form', icon: 'reactHookForm' },
+      { name: 'Three.js', icon: 'three' },
+      { name: 'React Flow', icon: 'reactFlow' },
       { name: 'Zustand' },
       { name: 'Tiptap' },
       { name: 'next-intl' },
@@ -48,11 +50,11 @@ export const STACK: { key: StackKey; core: Tech[]; rest: Tech[] }[] = [
       { name: 'MCP', icon: 'mcp' },
     ],
     rest: [
+      { name: 'pgvector', icon: 'pgvector' },
       { name: 'OpenRouter', icon: 'openRouter' },
       { name: 'Gemini', icon: 'gemini' },
       { name: 'Groq', icon: 'groq' },
       { name: 'Open Code', icon: 'openCode' },
-      { name: 'Antigravity', icon: 'googleAntigravity' },
     ],
   },
   {
@@ -62,11 +64,11 @@ export const STACK: { key: StackKey; core: Tech[]; rest: Tech[] }[] = [
       { name: 'Playwright', icon: 'playwright' },
     ],
     rest: [
+      { name: 'Storybook', icon: 'storybook' },
       { name: 'Jest', icon: 'jest' },
       { name: 'Testing Library', icon: 'testingLibrary' },
       { name: 'axe-core' },
       { name: 'ESLint', icon: 'eslint' },
-      { name: 'Prettier', icon: 'prettier' },
     ],
   },
   {
@@ -83,7 +85,6 @@ export const STACK: { key: StackKey; core: Tech[]; rest: Tech[] }[] = [
       { name: 'pnpm', icon: 'pnpm' },
       { name: 'Sentry', icon: 'sentry' },
       { name: 'Linear', icon: 'linear' },
-      { name: 'Fedora', icon: 'fedora' },
     ],
   },
 ];

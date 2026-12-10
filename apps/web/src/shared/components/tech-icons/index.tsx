@@ -49,6 +49,10 @@ import { GitHubActionsIcon } from './github-actions-icon';
 import { DockerIcon } from './docker-icon';
 import { SentryIcon } from './sentry-icon';
 import { LinearIcon } from './linear-icon';
+import { PgvectorIcon } from './pgvector-icon';
+import { ReactFlowIcon } from './react-flow-icon';
+import { StorybookIcon } from './storybook-icon';
+import { ThreeIcon } from './three-icon';
 
 const iconComponents = {
   react: ReactIcon,
@@ -101,6 +105,10 @@ const iconComponents = {
   docker: DockerIcon,
   sentry: SentryIcon,
   linear: LinearIcon,
+  pgvector: PgvectorIcon,
+  reactFlow: ReactFlowIcon,
+  storybook: StorybookIcon,
+  three: ThreeIcon,
 };
 
 export type IconName = keyof typeof iconComponents;
