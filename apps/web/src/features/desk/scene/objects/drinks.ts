@@ -3,6 +3,41 @@ import { lathe, solid } from '../geometry';
 import type { Materials } from '../materials';
 import { yerbaTexture } from '../textures';
 
+const LEAVES = [0x7f8a45, 0x5d6a2f, 0xa6ad6a, 0x46521f];
+const LEAF_COUNT = 110;
+const SPILL = 0.036;
+
+export function createCrumbs() {
+  const leaves = new THREE.InstancedMesh(
+    new THREE.BoxGeometry(1, 1, 1),
+    new THREE.MeshStandardMaterial({ roughness: 0.9 }),
+    LEAF_COUNT,
+  );
+  let seed = 3;
+  const random = () => {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  };
+  random();
+  const matrix = new THREE.Matrix4();
+  const position = new THREE.Vector3();
+  const rotation = new THREE.Quaternion();
+  const scale = new THREE.Vector3();
+  const euler = new THREE.Euler();
+  const color = new THREE.Color();
+  for (let index = 0; index < LEAF_COUNT; index++) {
+    const angle = random() * Math.PI * 2;
+    const reach = SPILL * random() ** 1.6;
+    rotation.setFromEuler(euler.set(random(), random() * Math.PI * 2, random()));
+    position.set(Math.cos(angle) * reach, 0.0006, Math.sin(angle) * reach * 0.7);
+    scale.set(0.0008 + random() * 0.0022, 0.0005, 0.0007);
+    leaves.setMatrixAt(index, matrix.compose(position, rotation, scale));
+    leaves.setColorAt(index, color.setHex(LEAVES[index % LEAVES.length]!));
+  }
+  leaves.castShadow = true;
+  return new THREE.Group().add(leaves);
+}
+
 export function createMate(materials: Materials) {
   const group = new THREE.Group();
 

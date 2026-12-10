@@ -1350,9 +1350,18 @@ html[data-desk] .desk-host > section {
   }
 }
 
-@media (max-width: 21.99rem) {
+@media (max-width: 21.99rem), (max-aspect-ratio: 9/10) and (max-height: 43.99rem) {
+  .desk-labels button {
+    padding-block: 0;
+  }
+
   .desk-labels span {
     font-size: 0.75rem;
+    line-height: 0.875rem;
+  }
+
+  .desk-labels span::before {
+    inset-block-start: 0.25rem;
   }
 }
 

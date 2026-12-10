@@ -12,7 +12,7 @@ import {
   type PropKey,
 } from './layout';
 import { createMaterials, type Materials } from './materials';
-import { createMate, createThermos } from './objects/drinks';
+import { createCrumbs, createMate, createThermos } from './objects/drinks';
 import {
   createBoard,
   createBooks,
@@ -206,6 +206,7 @@ export class DeskScene {
     this.register('notebook', createNotebook(this.materials, fonts));
     this.register('phone', createPhone(this.materials, fonts, strings));
     this.register('sheet', createFolder(fonts, assets, this.wake));
+    this.register('crumbs', createCrumbs());
     this.register('mouse', createMouse(this.materials));
     this.register('earbuds', createEarbuds(this.materials));
     this.register('keyboard', this.keyboard.group);
@@ -287,8 +288,8 @@ export class DeskScene {
     for (const [key, group] of this.props) {
       const placement = objects[key];
       if (!placement) continue;
-      const [x, z, turn, scale] = placement;
-      const rest = new THREE.Vector3(x * stretch, 0, z);
+      const [x, z, turn, scale, raise = 0] = placement;
+      const rest = new THREE.Vector3(x * stretch, raise, z);
       group.rotation.y = turn;
       group.scale.setScalar(scale);
       this.rest.set(key, rest);
@@ -589,6 +590,8 @@ export class DeskScene {
       ? coverGoal
       : this.cover + (coverGoal - this.cover) * (1 - Math.exp(-dt * 9));
     this.laptop.setOpen(this.lidAngle, 1 - this.cover);
+    const [, , askew] = LAYOUTS[this.variant].objects.laptop!;
+    this.laptop.group.rotation.y = askew * (1 - THREE.MathUtils.clamp(this.lidAngle, 0, 1));
 
     const ease = still ? 1 : 1 - Math.exp(-dt * (view === 'screen' ? 2.7 : 3.4));
     this.position.lerp(this.goal.position, ease);
@@ -639,7 +642,7 @@ export class DeskScene {
       if (Math.abs(next - goal) > 0.002) moving = true;
       this.lifts.set(key, next);
       const group = this.props.get(key);
-      if (group) group.position.y = next * LIFT[key];
+      if (group) group.position.y = (this.rest.get(key)?.y ?? 0) + next * LIFT[key];
     }
 
     this.press = still ? 0 : this.press * Math.exp(-dt * 7);

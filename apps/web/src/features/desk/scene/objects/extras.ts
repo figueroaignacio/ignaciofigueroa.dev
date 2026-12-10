@@ -13,6 +13,7 @@ interface BookSpec {
   height: number;
   turn: number;
   shift: [number, number];
+  face?: number;
 }
 
 const BOOKS: BookSpec[] = [
@@ -23,7 +24,7 @@ const BOOKS: BookSpec[] = [
     width: 0.162,
     depth: 0.116,
     height: 0.026,
-    turn: 0.04,
+    turn: 0.14,
     shift: [0, 0],
   },
   {
@@ -33,8 +34,8 @@ const BOOKS: BookSpec[] = [
     width: 0.154,
     depth: 0.11,
     height: 0.022,
-    turn: -0.07,
-    shift: [0.004, -0.002],
+    turn: -0.2,
+    shift: [0.012, -0.004],
   },
   {
     title: 'React',
@@ -43,22 +44,24 @@ const BOOKS: BookSpec[] = [
     width: 0.148,
     depth: 0.108,
     height: 0.024,
-    turn: 0.05,
-    shift: [-0.003, 0.002],
+    turn: 0.16,
+    shift: [-0.014, -0.014],
+    face: -0.32,
   },
   {
-    title: 'Tailwind CSS',
+    title: 'Claude Code',
     cover: 0xe6e2d8,
     ink: '#141414',
     width: 0.14,
     depth: 0.102,
     height: 0.019,
-    turn: -0.04,
-    shift: [0.002, -0.001],
+    turn: -0.12,
+    shift: [0.012, 0.03],
+    face: -0.12,
   },
 ];
 
-function book(spec: BookSpec, materials: Materials, fonts: SceneFonts, top: boolean) {
+function book(spec: BookSpec, materials: Materials, fonts: SceneFonts) {
   const group = new THREE.Group();
   const cover = new THREE.MeshStandardMaterial({ color: spec.cover, roughness: 0.72 });
   const { width, depth, height } = spec;
@@ -87,7 +90,7 @@ function book(spec: BookSpec, materials: Materials, fonts: SceneFonts, top: bool
   label.position.set(0, height / 2, depth / 2 + 0.0003);
   group.add(back, front, spine, pages, label);
 
-  if (top) {
+  if (spec.face !== undefined) {
     const face = new THREE.Mesh(
       facingUp(width * 0.8, depth * 0.36),
       new THREE.MeshStandardMaterial({
@@ -99,7 +102,7 @@ function book(spec: BookSpec, materials: Materials, fonts: SceneFonts, top: bool
         polygonOffsetUnits: -2,
       }),
     );
-    face.position.set(0, height + 0.0003, -depth * 0.12);
+    face.position.set(0, height + 0.0003, depth * spec.face);
     group.add(face);
   }
 
@@ -109,8 +112,8 @@ function book(spec: BookSpec, materials: Materials, fonts: SceneFonts, top: bool
 export function createBooks(materials: Materials, fonts: SceneFonts) {
   const group = new THREE.Group();
   let y = 0;
-  BOOKS.forEach((spec, index) => {
-    const item = book(spec, materials, fonts, index === BOOKS.length - 1);
+  BOOKS.forEach((spec) => {
+    const item = book(spec, materials, fonts);
     item.position.set(spec.shift[0], y, spec.shift[1]);
     item.rotation.y = spec.turn;
     group.add(item);
@@ -141,7 +144,6 @@ export function createVolumes(materials: Materials, fonts: SceneFonts, titles: s
       { title: '', cover, ink, ...VOLUME_SIZE, turn, shift: [0, 0] },
       materials,
       fonts,
-      false,
     );
     const face = new THREE.Mesh(
       facingUp(0.092, 0.092 * 0.3125),
@@ -161,10 +163,10 @@ export function createVolumes(materials: Materials, fonts: SceneFonts, titles: s
 }
 
 const FAN: Array<[x: number, z: number, turn: number]> = [
-  [-0.034, 0.006, 0.34],
-  [0.002, -0.012, -0.12],
-  [0.036, 0.008, 0.2],
-  [0.01, 0.042, -0.3],
+  [-0.05, 0.004, 0.5],
+  [0.004, -0.03, -0.2],
+  [0.054, 0.012, 0.32],
+  [0.004, 0.048, -0.42],
 ];
 
 export function createPhotos(materials: Materials, people: string[], onChange: () => void) {
@@ -186,7 +188,7 @@ export function createPhotos(materials: Materials, people: string[], onChange: (
     print.position.y = 0.0007;
     print.receiveShadow = true;
     card.add(paper, print);
-    card.position.set(x, index * 0.0009, z);
+    card.position.set(x, index * 0.0012, z);
     card.rotation.y = turn;
     group.add(card);
   });
