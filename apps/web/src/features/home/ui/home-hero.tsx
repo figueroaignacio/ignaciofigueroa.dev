@@ -1,5 +1,5 @@
 import { HeroBot } from '@/features/assistant/ui/assistant-scenes';
-import { DeskEnterLink } from '@/features/desk/ui/desk-enter-link';
+import { DeskPreview } from '@/features/desk/ui/desk-preview';
 import { FileIcon, HigoIcon } from '@/shared/components/icons';
 import { ScrambleText } from '@/shared/components/scramble-text';
 import { LinkedInIcon } from '@/shared/components/tech-icons';
@@ -27,7 +27,7 @@ export async function HomeHero() {
   return (
     <div className="hero-island">
       <header className="hero-sheet frame-column">
-        <div className="my-auto flex flex-col">
+        <div className="relative my-auto flex flex-col">
           <HigoIcon
             cut="regular"
             className="hero-rise mb-7 size-9"
@@ -81,9 +81,9 @@ export async function HomeHero() {
                   {label}
                 </a>
               ))}
-              <DeskEnterLink className={`${link} cursor-pointer`} />
             </nav>
           </div>
+          <DeskPreview />
         </div>
 
         <HeroCredits />

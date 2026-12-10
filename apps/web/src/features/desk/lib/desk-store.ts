@@ -69,7 +69,7 @@ export function panelExists(panel: DeskPanel) {
 
 const IDLE: DeskState = {
   mode: 'reading',
-  available: false,
+  available: true,
   panel: null,
   chat: false,
 };
@@ -119,12 +119,7 @@ export function canRenderDesk() {
 
 export function prefersDesk() {
   try {
-    if (window.localStorage.getItem(STORAGE_KEY) === 'desk') return true;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } })
-      .connection;
-    if (connection?.saveData) return false;
-    return !/bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent);
+    return window.localStorage.getItem(STORAGE_KEY) === 'desk';
   } catch {
     return false;
   }
