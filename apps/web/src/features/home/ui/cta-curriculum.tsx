@@ -5,10 +5,7 @@ export function CTACurriculum() {
   const t = useTranslations('components.ctaCv');
 
   return (
-    <section
-      id="cv"
-      className="section-island board-island scroll-mt-20 bg-inverse py-14 text-inverse-foreground lg:py-16"
-    >
+    <section id="cv" className="section-island board-island scroll-mt-20 py-14 lg:py-16">
       <div className="frame-column" data-reveal>
         <h2 className="type-section">{t('cta.title')}</h2>
         <div className="pb-4">
