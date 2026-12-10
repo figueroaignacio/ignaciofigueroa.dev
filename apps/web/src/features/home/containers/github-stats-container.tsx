@@ -1,6 +1,7 @@
+import { Section } from '@/shared/components/ui/section';
 import { getTranslations } from 'next-intl/server';
 import { getGithubStats } from '../api/github-stats';
-import { GithubStatsWidget, type GithubStatsWidgetData } from '../widgets/github-stats-widget';
+import { GithubYearBoard } from '../ui/github-year-board';
 
 export async function GithubStatsContainer() {
   const t = await getTranslations('sections.github');
@@ -17,7 +18,14 @@ export async function GithubStatsContainer() {
     ? String(currentYear)
     : String(availableYears[0]);
 
-  const data: GithubStatsWidgetData = { ...stats, initialYear, availableYears };
-
-  return <GithubStatsWidget id="github" title={t('title')} stats={data} />;
+  return (
+    <Section id="github" title={t('title')} className="board-island">
+      <GithubYearBoard
+        initialYear={initialYear}
+        availableYears={availableYears}
+        topLanguages={stats.topLanguages}
+        years={stats.years}
+      />
+    </Section>
+  );
 }

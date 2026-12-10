@@ -7,11 +7,17 @@ import { Skeleton } from '@/shared/components/ui/skeleton';
  * has to sit on the same column, at the same rhythm, under the same bleeding
  * rule as the section it stands in for.
  */
-export function SectionSkeleton({ children }: { children: React.ReactNode }) {
+export function SectionSkeleton({
+  children,
+  className = 'relative',
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
   return (
     <SectionShell
       busy
-      className="relative"
+      className={className}
       label={<Skeleton className="h-6 w-36" />}
       accessory={
         <div className="skeleton-bot" aria-hidden="true">

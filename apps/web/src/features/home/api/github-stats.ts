@@ -12,12 +12,17 @@ export interface YearContributionData {
   contributions: GithubContributionDay[][];
 }
 
+export interface TopLanguage {
+  language: string;
+  count: number;
+}
+
 export interface GithubStatsData {
   publicRepos: number;
   followers: number;
   following: number;
   totalStars: number;
-  topLanguages: { language: string; count: number }[];
+  topLanguages: TopLanguage[];
   years: Record<number, YearContributionData>;
 }
 

@@ -8,13 +8,12 @@ import { ProjectsContainer } from '../containers/projects-container';
 import { TestimonialsContainer } from '../containers/testimonials-container';
 import { AboutSection } from '../ui/about-section';
 import { AskAiSection } from '../ui/ask-ai-section';
+import { BoardSkeleton } from '../ui/board-skeleton';
 import { CertificationsSection } from '../ui/certifications-section';
 import { ContributionsSkeleton } from '../ui/contributions-skeleton';
 import { CTACurriculum } from '../ui/cta-curriculum';
-import { GithubStatsSkeleton } from '../ui/github-stats-skeleton';
 import { ProjectsSkeleton } from '../ui/projects-skeleton';
 import { TechStack } from '../ui/tech-stack';
-import { TestimonialsSkeleton } from '../ui/testimonials-skeleton';
 import { TimelineSkeleton } from '../ui/timeline-skeleton';
 
 export function HomeView() {
@@ -36,10 +35,10 @@ export function HomeView() {
       <Suspense fallback={<ContributionsSkeleton />}>
         <ContributionsContainer />
       </Suspense>
-      <Suspense fallback={<GithubStatsSkeleton />}>
+      <Suspense fallback={<BoardSkeleton className="h-80" />}>
         <GithubStatsContainer />
       </Suspense>
-      <Suspense fallback={<TestimonialsSkeleton />}>
+      <Suspense fallback={<BoardSkeleton className="h-105" />}>
         <TestimonialsContainer />
       </Suspense>
       <CTACurriculum />

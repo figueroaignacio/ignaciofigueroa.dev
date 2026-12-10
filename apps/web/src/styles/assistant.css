@@ -201,41 +201,6 @@
     animation: courier-off 8s linear both;
   }
 
-  .contribution-field {
-    --sweep: 28s;
-
-    position: relative;
-  }
-
-  .contribution-track {
-    position: absolute;
-    inset-block-start: 0;
-    inset-inline: 0;
-    block-size: 2.5rem;
-    pointer-events: none;
-    container-type: inline-size;
-  }
-
-  .contribution-walker {
-    position: absolute;
-    inset-block-end: 0;
-    inset-inline-start: 0;
-    inline-size: 2.5rem;
-    block-size: auto;
-    animation: sweep-walk var(--sweep) linear infinite;
-  }
-
-  .contribution-cell {
-    animation: cell-sweep var(--sweep) ease-out infinite;
-    animation-delay: calc(var(--sweep) * 0.45 * var(--col, 0) / var(--cols, 53));
-  }
-
-  @media (max-width: 63.999rem) {
-    .contribution-cell {
-      animation: none;
-    }
-  }
-
   .dark {
     --bot-hair: #5e3826;
   }
@@ -682,19 +647,6 @@
   }
   24%,
   80% {
-    translate: 0 0;
-  }
-}
-
-@keyframes cell-sweep {
-  0%,
-  100% {
-    translate: 0 0;
-  }
-  0.7% {
-    translate: 0 -3px;
-  }
-  3% {
     translate: 0 0;
   }
 }

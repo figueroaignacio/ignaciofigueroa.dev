@@ -27,23 +27,23 @@
     },
     "facts": {
       "now": {
-        "label": "now",
+        "label": "Now",
         "value": "AI Product Engineer at Reclee, B2B SaaS for recruiting agencies"
       },
       "before": {
-        "label": "before",
+        "label": "Before",
         "value": "Software engineer at Pawtrics, B2B SaaS for vet clinics, one year"
       },
       "maintain": {
-        "label": "maintain",
+        "label": "Maintain",
         "value": "NachUI, open source components with a CLI and registry"
       },
       "study": {
-        "label": "study",
+        "label": "Study",
         "value": "Programming at UTN"
       },
       "focus": {
-        "label": "focus"
+        "label": "Focus"
       }
     }
   },
@@ -142,8 +142,6 @@
   "certifications": {
     "title": "Certifications",
     "cta": "View credential",
-    "showMore": "Show more",
-    "showLess": "Show less",
     "items": [
       {
         "title": "Claude 101",
@@ -284,8 +282,8 @@
   },
   "testimonials": {
     "title": "What people say.",
-    "showMore": "Show more",
-    "showLess": "Show less"
+    "showLess": "Show less",
+    "showFull": "Read in full"
   },
   "contributions": {
     "title": "Open Source Contributions",
@@ -294,15 +292,10 @@
   },
   "github": {
     "title": "Stats & Activity",
-    "description": "Real-time statistics and contributions fetched directly from my GitHub profile.",
-    "stats": {
-      "contributions": "Total Contributions",
-      "topLanguages": "Top Languages"
-    },
-    "grid": {
-      "less": "Less",
-      "more": "More"
-    }
+    "total": "contributions on GitHub in {year}",
+    "day": "{count, plural, one {contribution} other {contributions}} on {date}",
+    "best": "Best day",
+    "languages": "Top languages"
   },
   "interests": {
     "items": {
@@ -362,6 +355,7 @@
   "askAi": {
     "title": "Ask an AI",
     "description": "Don't take my word for it. This site publishes everything about me as plain text at /llms.txt — hand that to any assistant and ask. The answer comes from my own content, not from whatever a model happens to remember about someone with my name.",
-    "prompt": "Read {url} and tell me who Ignacio Figueroa is, what he has built, and what his tech stack is."
+    "prompt": "Read {url} and tell me who Ignacio Figueroa is, what he has built, and what his tech stack is.",
+    "send": "Ask in {name}"
   }
 }

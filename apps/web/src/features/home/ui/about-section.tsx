@@ -2,6 +2,7 @@ import { MateBot } from '@/features/assistant/ui/assistant-scenes';
 import { Section } from '@/shared/components/ui/section';
 import { getLocale, getTranslations } from 'next-intl/server';
 import Image from 'next/image';
+import { AboutKeys } from './about-keys';
 
 const FACTS = ['now', 'before', 'maintain', 'study'] as const;
 
@@ -42,7 +43,7 @@ export async function AboutSection() {
       id="about"
       title={tSection('title')}
       tone="brand"
-      className="bot-floor"
+      className="bot-floor board-island"
       accessory={<MateBot />}
     >
       <div className="flex flex-col gap-10" data-reveal>
@@ -62,23 +63,11 @@ export async function AboutSection() {
           </div>
         </header>
 
+        <AboutKeys label={tSection('title')} facts={rows} />
+
         <p className="text-lg leading-snug font-medium tracking-[-0.015em] text-pretty">
           {t('lead')}
         </p>
-
-        <dl className="flex flex-col gap-3.5">
-          {rows.map((row) => (
-            <div
-              key={row.label}
-              className="grid gap-0.5 sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-4"
-            >
-              <dt className="text-[15px] text-muted-foreground first-letter:uppercase">
-                {row.label}
-              </dt>
-              <dd className="text-[15px] leading-relaxed">{row.value}</dd>
-            </div>
-          ))}
-        </dl>
 
         <div className="prose-reading">
           <p>{t('bio')}</p>

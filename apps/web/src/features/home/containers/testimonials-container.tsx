@@ -1,20 +1,27 @@
+import { Section } from '@/shared/components/ui/section';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { getTestimonials } from '../api/testimonials';
-import { TestimonialsWidget, type TestimonialItem } from '../widgets/testimonials-widget';
+import { TestimonialQuotes } from '../ui/testimonial-quotes';
 
 export async function TestimonialsContainer() {
   const t = await getTranslations('sections.testimonials');
   const locale = await getLocale();
   const testimonials = await getTestimonials(locale);
 
-  const items: TestimonialItem[] = testimonials.map((testimonial) => ({
-    id: testimonial.id,
-    testimonial: testimonial.testimonial,
-    name: testimonial.name,
-    role: testimonial.role,
-    avatar: testimonial.avatar,
-    url: testimonial.url,
+  if (testimonials.length === 0) return null;
+
+  const items = testimonials.map(({ id, testimonial, name, role, avatar, url }) => ({
+    id,
+    testimonial,
+    name,
+    role,
+    avatar,
+    url,
   }));
 
-  return <TestimonialsWidget id="testimonials" title={t('title')} testimonials={items} />;
+  return (
+    <Section id="testimonials" title={t('title')} tone="brand" className="board-island">
+      <TestimonialQuotes items={items} />
+    </Section>
+  );
 }

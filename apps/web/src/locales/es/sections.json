@@ -27,23 +27,23 @@
     },
     "facts": {
       "now": {
-        "label": "ahora",
+        "label": "Ahora",
         "value": "AI Product Engineer en Reclee, SaaS B2B para agencias de reclutamiento"
       },
       "before": {
-        "label": "antes",
+        "label": "Antes",
         "value": "Ingeniero de software en Pawtrics, SaaS B2B para veterinarias, un año"
       },
       "maintain": {
-        "label": "mantengo",
+        "label": "Mantengo",
         "value": "NachUI, componentes open source con CLI y registry"
       },
       "study": {
-        "label": "estudio",
+        "label": "Estudio",
         "value": "Programación en la UTN"
       },
       "focus": {
-        "label": "focus"
+        "label": "Focus"
       }
     }
   },
@@ -143,8 +143,6 @@
   "certifications": {
     "title": "Certificaciones",
     "cta": "Ver credencial",
-    "showMore": "Ver más",
-    "showLess": "Ver menos",
     "items": [
       {
         "title": "Claude 101",
@@ -285,8 +283,8 @@
   },
   "testimonials": {
     "title": "Lo que dicen.",
-    "showMore": "Ver más",
-    "showLess": "Ver menos"
+    "showLess": "Ver menos",
+    "showFull": "Leer completo"
   },
   "contributions": {
     "title": "Contribuciones Open Source",
@@ -295,15 +293,10 @@
   },
   "github": {
     "title": "Stats y Actividad",
-    "description": "Estadísticas en tiempo real y contribuciones obtenidas directamente de mi perfil de GitHub.",
-    "stats": {
-      "contributions": "Contribuciones totales",
-      "topLanguages": "Lenguajes principales"
-    },
-    "grid": {
-      "less": "Menos",
-      "more": "Más"
-    }
+    "total": "contribuciones en GitHub en {year}",
+    "day": "{count, plural, one {contribución} other {contribuciones}} el {date}",
+    "best": "El mejor día",
+    "languages": "Lenguajes principales"
   },
   "interests": {
     "items": {
@@ -363,6 +356,7 @@
   "askAi": {
     "title": "Preguntale a una IA",
     "description": "No me creas a mí. Este sitio publica todo sobre mí como texto plano en /llms.txt — pasáselo a cualquier asistente y preguntá. La respuesta sale de mi propio contenido, no de lo que el modelo recuerde sobre alguien con mi nombre.",
-    "prompt": "Leé {url} y contame quién es Ignacio Figueroa, qué construyó y cuál es su stack."
+    "prompt": "Leé {url} y contame quién es Ignacio Figueroa, qué construyó y cuál es su stack.",
+    "send": "Preguntar en {name}"
   }
 }
